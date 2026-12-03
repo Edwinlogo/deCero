@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
@@ -7,15 +8,15 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'deCero · Configurador 3D de Camisas',
-        short_name: 'deCero 3D',
-        description: 'Configurador 3D profesional de camisas personalizadas: colores por zona, patrones deportivos, imágenes y textos en tiempo real.',
+        name: 'deCero · Camisas Personalizadas & Configurador 3D',
+        short_name: 'deCero',
+        description: 'Camisas personalizadas en Armenia, Quindío. Diseña tu prenda en nuestro configurador 3D en tiempo real.',
         lang: 'es',
-        theme_color: '#111827',
-        background_color: '#f1f3f7',
+        theme_color: '#0b0f19',
+        background_color: '#0b0f19',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/',
+        start_url: '/personalizador.html',
         scope: '/',
         categories: ['shopping', 'design'],
         icons: [
@@ -26,10 +27,18 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,ico,webmanifest,glb}'],
-        navigateFallback: '/index.html',
+        navigateFallback: null,
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
   ],
-  build: { chunkSizeWarningLimit: 1500 },
+  build: {
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        personalizador: resolve(__dirname, 'personalizador.html'),
+      },
+    },
+  },
 });

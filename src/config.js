@@ -4,7 +4,9 @@ export const CONFIG = {
   currency: 'COP',
   locale: 'es-CO',
   // Número de WhatsApp con código de país, sin "+" (ej: '573001234567'). Si está vacío no se muestra el botón.
-  whatsapp: '',
+  whatsapp: '573123640044',
+  instagram: 'decero.personalizado',
+  address: 'Cra 15 #20a16, Armenia, Quindío',
   prices: {
     specialPerCm2: 200, // diseños especiales: $200 por cm²
     bulkMinQty: 6, // descuento por volumen desde esta cantidad
