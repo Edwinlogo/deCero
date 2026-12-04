@@ -11,9 +11,9 @@
     <link rel="icon" href="/images/logo-decero-mark.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>DE CERO · Empieza con una idea | Catálogo y Personalizador 3D</title>
-    <script type="module" crossorigin src="/assets/main-CS1KcI3K.js"></script>
+    <script type="module" crossorigin src="/assets/main-DiDJ91Yg.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/config-BfI3Pxtq.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-DnWc4BPs.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-zGC1XYKp.css">
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
     <!-- Barra de navegación -->
@@ -54,16 +54,47 @@
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
           </a>
-          <a class="btn primary" href="/personalizador.html">
+          <button
+            type="button"
+            class="nav-cart-btn"
+            id="nav-cart-btn"
+            title="Ver carrito"
+            aria-label="Ver carrito"
+            hidden
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="nav-cart-badge" id="nav-cart-count">0</span>
+          </button>
+          <a class="btn primary" id="nav-studio-btn" href="/personalizador.html" data-open-studio>
             <span>Diseñar en 3D</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
+          <button type="button" class="btn outline" id="nav-back-btn" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Volver al catálogo</span>
+          </button>
         </div>
       </div>
     </header>
+
+    <!-- Diseñador 3D integrado conservando la barra superior DE CERO -->
+    <section id="personalizador-view" class="studio-shell" aria-label="Configurador 3D DE CERO" hidden>
+      <iframe
+        id="studio-frame"
+        class="studio-frame"
+        title="DE CERO · Configurador 3D de Prendas"
+        allow="clipboard-write"
+      ></iframe>
+    </section>
 
     <main id="inicio">
       <!-- HERO -->
@@ -89,7 +120,7 @@
             </p>
 
             <div class="hero-ctas">
-              <a class="btn primary lg" href="/personalizador.html">
+              <a class="btn primary lg" href="/personalizador.html" data-open-studio>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
                   <path d="M12 12 4 7.5" />
@@ -167,7 +198,7 @@
 
               <div class="showcase-foot">
                 <span class="showcase-foot-note">Básica · Media · Premium</span>
-                <a class="btn primary sm" href="/personalizador.html">
+                <a class="btn primary sm" id="hero-try-3d" href="/personalizador.html" data-open-studio>
                   <span>Probar en 3D</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14" />
@@ -422,7 +453,7 @@
           <h2>¿LISTO PARA DARLE VIDA A TU IDEA?</h2>
           <p>Abre el configurador 3D de DE CERO, prueba prendas, colores y estampados sin compromiso y cotiza al instante.</p>
           <div class="hero-ctas center">
-            <a class="btn light lg" href="/personalizador.html">
+            <a class="btn light lg" href="/personalizador.html" data-open-studio>
               <span>Empezar mi diseño 3D</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />

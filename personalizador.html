@@ -3,26 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#111827" />
-    <meta name="description" content="deCero 3D · Configurador 3D profesional de camisas personalizadas." />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F5F1EA" />
+    <meta name="description" content="DE CERO · Configurador 3D de prendas personalizadas en Armenia, Quindío." />
+    <link rel="icon" href="/images/logo-decero-mark.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>deCero · Configurador 3D de Camisas</title>
-    <script type="module" crossorigin src="/assets/personalizador-DGJnLOvZ.js"></script>
+    <title>DE CERO · Configurador 3D de Prendas</title>
+    <script type="module" crossorigin src="/assets/personalizador-C-sm7deO.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/config-BfI3Pxtq.js">
-    <link rel="stylesheet" crossorigin href="/assets/personalizador-CoM0pats.css">
+    <link rel="stylesheet" crossorigin href="/assets/personalizador-B8rnVOO4.css">
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
     <div id="app">
       <header class="topbar">
-        <a class="brand" href="/" style="text-decoration:none;color:inherit" title="Volver al inicio de deCero">
-          <div class="brand-mark">dC</div>
-          <span>deCero</span>
+        <a class="brand" href="/" title="Volver al inicio de DE CERO">
+          <img
+            src="/images/logo-decero-mark.png"
+            alt="Logo DE CERO"
+            class="brand-logo-mark"
+            width="38"
+            height="36"
+          />
+          <span class="brand-lockup">
+            <span class="brand-name">DE CERO</span>
+            <span class="brand-tagline">EMPIEZA CON UNA IDEA</span>
+          </span>
         </a>
+
+        <nav class="topbar-links" aria-label="Navegación principal">
+          <a href="/#catalogo">Catálogo</a>
+          <a href="/#estampado">Estampado</a>
+          <a href="/#como-funciona">Cómo funciona</a>
+          <a href="/#tienda">Tienda física</a>
+        </nav>
+
         <div class="top-actions">
+          <a
+            class="icon-pill"
+            href="https://instagram.com/decero.personalizado"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram @decero.personalizado"
+            title="Instagram @decero.personalizado"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
           <button class="btn ghost" id="btn-install" hidden>Instalar app</button>
           <button class="cart-icon-btn" id="btn-cart" title="Ver carrito" aria-label="Carrito">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
             </svg>
@@ -160,9 +189,18 @@
 
               <h3>Accesos rápidos</h3>
               <div class="quick-adds">
-                <button class="btn" id="btn-add-text">＋ Texto</button>
-                <button class="btn" id="btn-add-chest">🛡️ Escudo pecho</button>
-                <button class="btn" id="btn-add-dorsal">👕 Dorsal espalda</button>
+                <button class="btn icon-label" id="btn-add-text">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+                  <span>Texto</span>
+                </button>
+                <button class="btn icon-label" id="btn-add-chest">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>Escudo pecho</span>
+                </button>
+                <button class="btn icon-label" id="btn-add-dorsal">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
+                  <span>Dorsal espalda</span>
+                </button>
               </div>
 
               <div class="row between">
@@ -247,10 +285,22 @@
     <dialog id="dlg-export" class="modal small">
       <div class="dlg-head"><h2>Exportar</h2><button class="icon-btn close" data-close>✕</button></div>
       <div class="dlg-body export-list">
-        <button class="btn wide" data-export="mock-front">📷 Mockup frente HD (PNG)</button>
-        <button class="btn wide" data-export="mock-back">📷 Mockup espalda HD (PNG)</button>
-        <button class="btn wide" data-export="art-front">🎨 Arte para impresión · frente (PNG transparente)</button>
-        <button class="btn wide" data-export="art-back">🎨 Arte para impresión · espalda (PNG transparente)</button>
+        <button class="btn wide icon-label" data-export="mock-front">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <span>Mockup frente HD (PNG)</span>
+        </button>
+        <button class="btn wide icon-label" data-export="mock-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <span>Mockup espalda HD (PNG)</span>
+        </button>
+        <button class="btn wide icon-label" data-export="art-front">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          <span>Arte para impresión · frente (PNG transparente)</span>
+        </button>
+        <button class="btn wide icon-label" data-export="art-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          <span>Arte para impresión · espalda (PNG transparente)</span>
+        </button>
       </div>
     </dialog>
 
