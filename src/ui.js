@@ -916,13 +916,13 @@ export function initUI(viewer) {
               h('button', { text: '−', onclick: () => changeQty(it, -1) }), h('span', { text: it.qty }), h('button', { text: '＋', onclick: () => changeQty(it, 1) })),
             h('span', { class: 'price', text: money(it.total) })),
           h('div', { class: 'row' },
-            h('button', { class: 'btn tiny', text: 'Editar diseño', onclick: () => editItem(it) }),
+            h('button', { class: 'btn tiny', text: 'Editar', onclick: () => editItem(it) }),
             h('button', { class: 'btn tiny danger', text: 'Quitar', onclick: () => { cart = cart.filter((x) => x !== it); saveCart(); renderCart(); } }))));
       box.append(row);
     });
     foot.append(
       h('div', { class: 'cart-sum' }, h('span', { text: 'Total' }), h('span', { text: money(cartTotal()) })),
-      h('button', { class: 'btn primary big', text: 'Finalizar pedido', onclick: openCheckout }));
+      h('button', { class: 'btn primary big', text: 'Finalizar', onclick: openCheckout }));
   }
 
   function itemTotal(unit, qty) {
@@ -1016,8 +1016,8 @@ export function initUI(viewer) {
       h('h2', { text: '¡Pedido registrado!' }),
       h('p', { html: `Tu número de pedido es <b>${order.id}</b>.<br/>Total: <b>${money(order.total)}</b>.` }),
       h('p', { class: 'muted small', text: 'Tu diseño quedó guardado. Te contactaremos para coordinar el pago y la entrega.' }),
-      CONFIG.whatsapp && h('a', { class: 'btn primary big', target: '_blank', rel: 'noopener', text: 'Confirmar por WhatsApp', href: `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(orderText(order))}` }),
-      h('button', { class: 'btn', text: 'Seguir diseñando', onclick: () => dlgCheckout.close() })));
+      CONFIG.whatsapp && h('a', { class: 'btn primary big', target: '_blank', rel: 'noopener', text: 'Enviar por WhatsApp', href: `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(orderText(order))}` }),
+      h('button', { class: 'btn', text: 'Seguir', onclick: () => dlgCheckout.close() })));
   });
 
   // ---- Mis diseños ----
