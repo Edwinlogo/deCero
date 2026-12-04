@@ -1,6 +1,6 @@
 // Estado global del editor + eventos + historial (deshacer / rehacer).
 import { CONFIG, getLine, getReference, getSizesForAudience, getPrintSpace } from './config.js';
-import { getElementSizeCm } from './render2d.js';
+import { getElementSizeCm, fitPrintSpaceForElement, isAutoSpace } from './render2d.js';
 
 const listeners = {};
 export const on = (ev, fn) => {
@@ -70,6 +70,12 @@ function normalizeElements(els) {
   const out = emptyElements();
   for (const s of ALL_SIDES) {
     out[s] = Array.isArray(els?.[s]) ? els[s] : [];
+    for (const el of out[s]) {
+      if (el.spaceMode !== 'manual') {
+        el.spaceMode = 'auto';
+        el.space = fitPrintSpaceForElement(el);
+      }
+    }
   }
   return out;
 }
@@ -141,12 +147,13 @@ export function addElement(el, targetSide = null) {
   commit();
   el.id = newId();
   el.side = targetSide || state.side;
-  el.space ??= 'especial';
   el.x ??= 0;
   el.y ??= -0.15;
   el.rot ??= 0;
   el.s ??= 1;
   el.opacity ??= 1;
+  el.spaceMode ??= 'auto';
+  el.space = isAutoSpace(el) ? fitPrintSpaceForElement(el) : (el.space || 'especial');
   (state.elements[el.side] ||= []).push(el);
   state.selectedId = el.id;
   changed(true, el.side);
@@ -236,7 +243,8 @@ export function priceInfo(product = state.product, elements = state.elements) {
     sides.push(side);
     const sideLabel = SIDE_LABELS[side] || side;
     for (const el of visible) {
-      const sp = getPrintSpace(el.space || product.printSpace);
+      const spaceId = isAutoSpace(el) ? fitPrintSpaceForElement(el) : (el.space || product.printSpace);
+      const sp = getPrintSpace(spaceId);
       if (sp.unlimited) {
         const { wCm, hCm, areaCm2 } = getElementSizeCm(el);
         const rate = sp.pricePerCm2 || P.specialPerCm2 || 200;

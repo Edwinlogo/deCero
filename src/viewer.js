@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { ATLAS_SIZE, paintAtlas, uvToDesign, hitHandle, hitElement, autoDowngradePrintSpace } from './render2d.js';
+import { ATLAS_SIZE, paintAtlas, uvToDesign, hitHandle, hitElement, syncAutoPrintSpace } from './render2d.js';
 import { state, on, emit, selected, selectElement, removeElement, moveElementSide, commit, changed } from './state.js';
 import { getReference } from './config.js';
 
@@ -334,12 +334,16 @@ export function createViewer(container) {
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
 
-  function pick(e, forceSide = null) {
+  function pickRaw(e) {
     if (!activeMesh) return null;
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObject(activeMesh, false)[0];
+    return ray.intersectObject(activeMesh, false)[0] || null;
+  }
+
+  function pick(e, forceSide = null) {
+    const hit = pickRaw(e);
     if (!hit || !hit.uv) return null;
     return uvToDesign(hit.uv.x, hit.uv.y, forceSide);
   }
@@ -358,11 +362,12 @@ export function createViewer(container) {
       if (drag) endDrag();
       return;
     }
-    if (!state.guides || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     emit('empty-tap', null);
-    const hit = pick(e);
-    tap = { x: e.clientX, y: e.clientY, hit };
-    if (!hit) return;
+    const rawHit = pickRaw(e);
+    const hit = rawHit && rawHit.uv ? uvToDesign(rawHit.uv.x, rawHit.uv.y) : null;
+    tap = { x: e.clientX, y: e.clientY, hit, hitGarment: Boolean(rawHit) };
+    if (!state.guides || !hit) return;
     const { side, pt } = hit;
     const sel = selected();
     if (sel && sel.side === side) {
@@ -375,6 +380,7 @@ export function createViewer(container) {
       }
       if (h) {
         e.stopImmediatePropagation();
+        emit('element-select', sel.id);
         commit();
         drag = {
           mode: h,
@@ -394,6 +400,7 @@ export function createViewer(container) {
       if (hitElement(list[i], pt)) {
         e.stopImmediatePropagation();
         selectElement(list[i].id);
+        emit('element-select', list[i].id);
         commit();
         drag = { mode: 'move', id: list[i].id, side, off: { x: list[i].x - pt.x, y: list[i].y - pt.y } };
         startDrag(e);
@@ -436,22 +443,22 @@ export function createViewer(container) {
         if (!hit) return;
         const { pt } = hit;
         if (drag.mode === 'scale') {
-          const prevS = el.s;
           const d = Math.hypot(pt.x - el.x, pt.y - el.y);
           el.s = Math.max(0.01, drag.s0 * (d / drag.d0));
-          autoDowngradePrintSpace(el, prevS);
+          syncAutoPrintSpace(el);
         } else if (drag.mode === 'rotate') {
           const a = Math.atan2(pt.y - el.y, pt.x - el.x);
           let r = drag.rot0 + ((a - drag.a0) * 180) / Math.PI;
           r = ((r % 360) + 360) % 360;
           el.rot = snapAngle(r) % 360;
+          syncAutoPrintSpace(el);
         }
       }
       changed(false, el.side);
       return;
     }
     if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 5) tap.moved = true;
-    if (pointers === 0 && e.pointerType === 'mouse' && state.guides) hover(e);
+    if (pointers === 0 && e.pointerType === 'mouse') hover(e);
   });
 
   let hoverQueued = false;
@@ -460,14 +467,18 @@ export function createViewer(container) {
     hoverQueued = true;
     requestAnimationFrame(() => {
       hoverQueued = false;
-      const hit = pick(e);
+      const rawHit = pickRaw(e);
+      const hit = rawHit && rawHit.uv ? uvToDesign(rawHit.uv.x, rawHit.uv.y) : null;
       let cur = '';
-      if (hit) {
+      if (state.guides && hit) {
         const sel = selected();
         const h = sel && sel.side === hit.side ? hitHandle(sel, hit.pt) : null;
         if (h === 'scale') cur = 'nwse-resize';
         else if (h) cur = 'pointer';
         else if ((state.elements[hit.side] || []).some((el) => hitElement(el, hit.pt))) cur = 'grab';
+        else cur = 'pointer';
+      } else if (rawHit) {
+        cur = 'pointer';
       }
       canvas.style.cursor = cur;
     });
@@ -478,11 +489,17 @@ export function createViewer(container) {
     if (drag) {
       endDrag();
       emit('layers');
-    } else if (tap && !tap.moved && e.type === 'pointerup' && pointers === 0 && state.guides) {
-      if (state.selectedId) selectElement(null);
-      if (tap.hit) {
-        emit('empty-tap', { clientX: e.clientX, clientY: e.clientY, side: tap.hit.side, pt: tap.hit.pt });
+    } else if (tap && !tap.moved && e.type === 'pointerup' && pointers === 0) {
+      if (tap.hitGarment) {
+        if (state.selectedId) selectElement(null);
+        emit('garment-select');
+        if (state.guides && tap.hit) {
+          emit('empty-tap', { clientX: e.clientX, clientY: e.clientY, side: tap.hit.side, pt: tap.hit.pt });
+        } else {
+          emit('empty-tap', null);
+        }
       } else {
+        if (state.selectedId && state.guides) selectElement(null);
         emit('empty-tap', null);
       }
     }

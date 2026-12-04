@@ -4,7 +4,7 @@ import {
   state, ALL_SIDES, SIDE_LABELS, allElements, defaultProduct, normalizeProduct, on, emit, images, selected, addElement, removeElement, selectElement, duplicateElement, moveLayer, clearAll,
   commit, changed, undo, redo, canUndo, canRedo, priceInfo, registerImage, newId, serializeDesign, loadDesign, loadImage,
 } from './state.js';
-import { exportArt, maxScaleForElement, autoDowngradePrintSpace } from './render2d.js';
+import { exportArt, maxScaleForElement, fitPrintSpaceForElement, syncAutoPrintSpace, isAutoSpace, getElementSizeCm } from './render2d.js';
 import { kvGet, kvSet } from './storage.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -86,6 +86,10 @@ export function initUI(viewer) {
     btnMax.title = val ? 'Mostrar panel de edición' : 'Maximizar visor 3D';
     btnMax.setAttribute('aria-label', btnMax.title);
     requestAnimationFrame(() => viewer.resize());
+  }
+  function openPanelTab(name) {
+    if (app.classList.contains('maximized')) setMaximized(false);
+    showTab(name);
   }
   btnMax.onclick = () => setMaximized(!app.classList.contains('maximized'));
 
@@ -311,17 +315,17 @@ export function initUI(viewer) {
       const src = file.type === 'image/jpeg' ? c.toDataURL('image/jpeg', 0.92) : c.toDataURL('image/png');
       const id = newId('img');
       await registerImage(id, src);
-      const spId = 'especial';
       const imgEl = {
         type: 'image',
         imgId: id,
         name: file.name.replace(/\.[^.]+$/, '').slice(0, 24),
-        space: spId,
+        spaceMode: 'auto',
         x: spot ? spot.x : 0,
         y: spot ? spot.y : -0.25,
         s: 1,
       };
-      imgEl.s = maxScaleForElement(imgEl, spId);
+      imgEl.s = Math.min(1, maxScaleForElement(imgEl, 'grande'));
+      imgEl.space = fitPrintSpaceForElement(imgEl);
       addElement(imgEl, spot?.side || null);
     } catch {
       toast('No se pudo leer la imagen');
@@ -392,6 +396,7 @@ export function initUI(viewer) {
       let v = +input.value;
       if (normalize) v = normalize(v);
       el[key] = v;
+      if (key === 'rot' || key === 'curve' || key === 'spacing') syncAutoPrintSpace(el);
       input.value = v;
       out.textContent = fmt(v);
       changed(false, el.side);
@@ -430,9 +435,8 @@ export function initUI(viewer) {
     const applyPct = (pct) => {
       const next = Math.max(1, Math.round(pct));
       begin(el.id + 's');
-      const prevS = el.s;
       el.s = next / 100;
-      autoDowngradePrintSpace(el, prevS);
+      syncAutoPrintSpace(el);
       if (document.activeElement !== input) input.value = next;
       changed(false, el.side);
     };
@@ -443,9 +447,8 @@ export function initUI(viewer) {
       const raw = parseInt(input.value, 10);
       if (!Number.isFinite(raw) || raw < 1) return;
       begin(el.id + 's');
-      const prevS = el.s;
       el.s = raw / 100;
-      autoDowngradePrintSpace(el, prevS);
+      syncAutoPrintSpace(el);
       changed(false, el.side);
     });
     input.addEventListener('blur', () => {
@@ -506,6 +509,7 @@ export function initUI(viewer) {
       ta.addEventListener('input', () => {
         begin(el.id + 'text');
         el.text = ta.value;
+        syncAutoPrintSpace(el);
         changed(false, el.side);
         const name = $(`.layer-card[data-id="${el.id}"] .name`);
         if (name) name.textContent = layerLabel(el);
@@ -523,6 +527,7 @@ export function initUI(viewer) {
           el.font = f.family;
           syncFonts();
           try { await document.fonts.load(`100px "${f.family}"`); } catch { /* sin red */ }
+          syncAutoPrintSpace(el);
           changed(false, el.side);
         },
       }));
@@ -570,7 +575,20 @@ export function initUI(viewer) {
 
     const focusElement = (el) => {
       if (el.side !== state.side || el.side === 'sleeveL' || el.side === 'sleeveR') viewer.setView(el.side);
-      selectElement(el.id);
+      expandedId = el.id;
+      if (state.selectedId !== el.id) selectElement(el.id);
+      else renderLayers();
+    };
+
+    const autoSpaceLabel = (el) => {
+      const spId = fitPrintSpaceForElement(el);
+      const sp = getPrintSpace(spId);
+      if (sp.unlimited) {
+        const { wCm, hCm, areaCm2 } = getElementSizeCm(el);
+        const rate = sp.pricePerCm2 || CONFIG.prices.specialPerCm2 || 200;
+        return `Automático · ${sp.label} (${Math.round(wCm)}×${Math.round(hCm)} cm · ${money(areaCm2 * rate)})`;
+      }
+      return `Automático · ${sp.label} (${money(sp.price)})`;
     };
 
     list.forEach((el) => {
@@ -578,29 +596,44 @@ export function initUI(viewer) {
       const isExpanded = el.id === expandedId;
       const sideBadge = SIDE_LABELS[el.side] || el.side;
 
-      const currentSpace = el.space || 'especial';
+      const currentValue = isAutoSpace(el) ? 'auto' : (el.space || 'especial');
+      const autoOpt = h('option', {
+        value: 'auto',
+        text: autoSpaceLabel(el),
+        selected: currentValue === 'auto',
+      });
       const sizeSel = h('select', {
         'aria-label': 'Área de impresión',
         onclick: (e) => e.stopPropagation(),
         onchange: (e) => {
           commit();
-          el.space = e.target.value;
-          const sp = getPrintSpace(el.space);
-          if (el.type === 'image' && !sp.unlimited) {
-            el.s = maxScaleForElement(el, el.space);
+          const val = e.target.value;
+          if (val === 'auto') {
+            el.spaceMode = 'auto';
+            el.space = fitPrintSpaceForElement(el);
+          } else {
+            el.spaceMode = 'manual';
+            el.space = val;
+            const sp = getPrintSpace(el.space);
+            if (!sp.unlimited) {
+              el.s = maxScaleForElement(el, el.space);
+            }
           }
           focusElement(el);
           changed(true, el.side);
         },
-      }, ...CONFIG.printSpaces.map((sp) => h('option', {
+      }, autoOpt, ...CONFIG.printSpaces.map((sp) => h('option', {
         value: sp.id,
         text: sp.unlimited
           ? `${sp.label} · ${money(sp.pricePerCm2)}/cm²`
           : `${sp.label} · ${sp.desc} (${money(sp.price)})`,
-        selected: currentSpace === sp.id,
+        selected: currentValue === sp.id,
       })));
-      sizeSel.value = currentSpace;
-      binders.push(() => { sizeSel.value = el.space || 'especial'; });
+      sizeSel.value = currentValue;
+      binders.push(() => {
+        autoOpt.textContent = autoSpaceLabel(el);
+        sizeSel.value = isAutoSpace(el) ? 'auto' : (el.space || 'especial');
+      });
 
       const card = h('li', {
         class: 'layer-card' + (isSelected ? ' active' : '') + (el.hidden ? ' off' : ''),
@@ -651,9 +684,25 @@ export function initUI(viewer) {
 
   let lastSel = null;
   on('layers', () => {
-    renderLayers();
-    if (state.selectedId && state.selectedId !== lastSel) showTab('add');
+    if (state.selectedId && state.selectedId !== lastSel) {
+      expandedId = state.selectedId;
+      openPanelTab('add');
+    } else if (!state.selectedId && lastSel) {
+      expandedId = null;
+    }
     lastSel = state.selectedId;
+    renderLayers();
+  });
+  on('element-select', (id) => {
+    if (!id) return;
+    openPanelTab('add');
+    if (expandedId !== id) {
+      expandedId = id;
+      renderLayers();
+    }
+  });
+  on('garment-select', () => {
+    openPanelTab('product');
   });
   on('design', () => {
     binders.forEach((f) => f());

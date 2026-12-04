@@ -144,6 +144,11 @@ export function maxScaleForElement(el, spaceId) {
 
 const SPACE_ORDER = ['pequeno', 'mediano', 'grande', 'especial'];
 
+/** Indica si el área de impresión del elemento se gestiona automáticamente según su tamaño. */
+export function isAutoSpace(el) {
+  return !el || el.spaceMode !== 'manual';
+}
+
 /** Determina el área de impresión más pequeña en la que cabe el elemento actual. */
 export function fitPrintSpaceForElement(el) {
   const b = localSize(el);
@@ -160,9 +165,22 @@ export function fitPrintSpaceForElement(el) {
   return 'especial';
 }
 
+/** En modo automático, actualiza el área de impresión según el tamaño real del elemento (sube o baja). */
+export function syncAutoPrintSpace(el) {
+  if (!el || !isAutoSpace(el)) return false;
+  const bestId = fitPrintSpaceForElement(el);
+  if (el.space !== bestId) {
+    el.space = bestId;
+    return true;
+  }
+  return false;
+}
+
 /** Al reducir la escala, baja automáticamente el área de impresión a una igual o inferior que contenga la imagen. */
 export function autoDowngradePrintSpace(el, prevScale) {
-  if (!el || !(el.s < prevScale)) return false;
+  if (!el) return false;
+  if (isAutoSpace(el)) return syncAutoPrintSpace(el);
+  if (!(el.s < prevScale)) return false;
   const curId = el.space || 'especial';
   const curIdx = SPACE_ORDER.indexOf(curId);
   const bestId = fitPrintSpaceForElement(el);
@@ -337,6 +355,7 @@ export function drawElement(ctx, el, ppu = PPU, cx = 0, cy = 0) {
 
 function visibleBounds(el) {
   const b = getBounds(el);
+  if (isAutoSpace(el)) return b;
   const sp = getEffectiveSpace(el);
   if (sp.unlimited) return b;
   return { w: Math.min(b.w, sp.w), h: Math.min(b.h, sp.h) };
@@ -344,6 +363,10 @@ function visibleBounds(el) {
 
 function drawClippedElement(ctx, el, ppu = PPU, cx = 0, cy = 0, fallbackSpaceId = null) {
   if (el.hidden) return;
+  if (isAutoSpace(el)) {
+    drawElement(ctx, el, ppu, cx, cy);
+    return;
+  }
   const sp = getEffectiveSpace(el, fallbackSpaceId);
   if (sp.unlimited) {
     drawElement(ctx, el, ppu, cx, cy);
@@ -392,9 +415,11 @@ export function hitHandle(el, pt) {
 
 export function hitElement(el, pt) {
   if (el.hidden) return false;
-  const sp = getEffectiveSpace(el);
-  if (!sp.unlimited) {
-    if (Math.abs(pt.x - el.x) > sp.w / 2 + 0.02 || Math.abs(pt.y - el.y) > sp.h / 2 + 0.02) return false;
+  if (!isAutoSpace(el)) {
+    const sp = getEffectiveSpace(el);
+    if (!sp.unlimited) {
+      if (Math.abs(pt.x - el.x) > sp.w / 2 + 0.02 || Math.abs(pt.y - el.y) > sp.h / 2 + 0.02) return false;
+    }
   }
   const b = getBounds(el);
   const a = (-el.rot * Math.PI) / 180;
@@ -444,6 +469,7 @@ function drawGuides(ctx, el, cx, cy) {
 }
 
 function drawElementSpaceLimit(ctx, el, cx, cy, fallbackSpaceId) {
+  if (isAutoSpace(el)) return;
   const sp = getEffectiveSpace(el, fallbackSpaceId);
   if (sp.unlimited) return;
   const w = sp.w * PPU;
@@ -530,14 +556,16 @@ export function exportArt(elements, side, scale = 2.5) {
   let x1 = -Infinity;
   let y1 = -Infinity;
   for (const el of list) {
-    const sp = getEffectiveSpace(el);
     const b = getBounds(el);
     const a = (el.rot * Math.PI) / 180;
     let ex = (Math.abs(b.w * Math.cos(a)) + Math.abs(b.h * Math.sin(a))) / 2;
     let ey = (Math.abs(b.w * Math.sin(a)) + Math.abs(b.h * Math.cos(a))) / 2;
-    if (!sp.unlimited) {
-      ex = Math.min(ex, sp.w / 2);
-      ey = Math.min(ey, sp.h / 2);
+    if (!isAutoSpace(el)) {
+      const sp = getEffectiveSpace(el);
+      if (!sp.unlimited) {
+        ex = Math.min(ex, sp.w / 2);
+        ey = Math.min(ey, sp.h / 2);
+      }
     }
     x0 = Math.min(x0, el.x - ex);
     x1 = Math.max(x1, el.x + ex);
