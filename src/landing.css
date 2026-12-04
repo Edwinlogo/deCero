@@ -154,6 +154,57 @@ img {
   border-color: var(--ink);
   transform: translateY(-1px);
 }
+.nav-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background 0.15s, border-color 0.15s;
+}
+.nav-cart-btn:hover {
+  background: var(--bg-alt);
+  border-color: var(--ink);
+}
+.nav-cart-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Vista integrada del Diseñador 3D bajo la barra superior DE CERO */
+body.studio-open {
+  overflow: hidden;
+}
+body.studio-open main#inicio,
+body.studio-open footer.footer,
+body.studio-open .wa-float {
+  display: none;
+}
+.studio-shell {
+  width: 100%;
+  height: calc(100dvh - 74px);
+  background: var(--bg);
+}
+.studio-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--bg);
+}
 
 /* Botones */
 .btn {

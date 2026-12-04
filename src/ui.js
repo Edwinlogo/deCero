@@ -796,13 +796,20 @@ export function initUI(viewer) {
   };
 
   function renderCart() {
-    $('#cart-count').textContent = cart.reduce((a, i) => a + i.qty, 0);
+    const totalCount = cart.reduce((a, i) => a + i.qty, 0);
+    $('#cart-count').textContent = totalCount;
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'decero-cart-count', count: totalCount }, '*');
+    }
     const box = $('#cart-items');
     const foot = $('#cart-foot');
     box.innerHTML = '';
     foot.innerHTML = '';
     if (!cart.length) {
-      box.append(h('div', { class: 'cart-empty', html: '<div style="font-size:42px">🛒</div><p>Tu carrito está vacío.<br/>Diseña tu camisa y añádela.</p>' }));
+      box.append(h('div', {
+        class: 'cart-empty',
+        html: '<div style="margin-bottom:10px;opacity:.45"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><p>Tu carrito está vacío.<br/>Diseña tu prenda y añádela.</p>',
+      }));
       return;
     }
     cart.forEach((it) => {
@@ -912,7 +919,7 @@ export function initUI(viewer) {
     done.hidden = false;
     done.innerHTML = '';
     done.append(h('div', { class: 'done-box' },
-      h('div', { class: 'ok', text: '✅' }),
+      h('div', { class: 'ok', html: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1da851" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>' }),
       h('h2', { text: '¡Pedido registrado!' }),
       h('p', { html: `Tu número de pedido es <b>${order.id}</b>.<br/>Total: <b>${money(order.total)}</b>.` }),
       h('p', { class: 'muted small', text: 'Tu diseño quedó guardado. Te contactaremos para coordinar el pago y la entrega.' }),
@@ -930,7 +937,7 @@ export function initUI(viewer) {
     list.forEach((d) => grid.append(h('div', { class: 'design-card' },
       h('img', { src: d.thumb, alt: d.name, onclick: async () => { await loadDesign(d.design); dlgDesigns.close(); toast(`«${d.name}» cargado`); } }),
       h('div', { class: 'meta' }, h('span', { text: d.name }),
-        h('button', { title: 'Eliminar', text: '🗑', onclick: async () => { await kvSet('designs', list.filter((x) => x.id !== d.id)); renderDesigns(); } })))));
+        h('button', { title: 'Eliminar', html: TRASH_SVG, onclick: async () => { await kvSet('designs', list.filter((x) => x.id !== d.id)); renderDesigns(); } })))));
   }
   $('#btn-designs').onclick = () => { renderDesigns(); dlgDesigns.showModal(); };
   $('#save-form').addEventListener('submit', async (e) => {
@@ -995,5 +1002,11 @@ export function initUI(viewer) {
   renderLayers();
   syncHistory();
   showTab(currentTab);
-  return { showTab };
+  return {
+    showTab,
+    openCart: () => {
+      renderCart();
+      dlgCart.showModal();
+    },
+  };
 }

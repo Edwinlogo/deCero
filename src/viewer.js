@@ -37,9 +37,9 @@ const MODEL_SPECS = {
     url: '/models/shirt_crop.glb',
     ao: 0.68,
     normal: 0.95,
-    yOffset: 0.12,
-    shadowY: -0.96,
-    shadowScale: [0.88, 0.88],
+    yOffset: 0.14,
+    shadowY: -0.86,
+    shadowScale: [0.86, 0.86],
   },
 };
 

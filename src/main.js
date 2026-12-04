@@ -12,17 +12,43 @@ import './style.css';
 import { registerSW } from 'virtual:pwa-register';
 
 import { CONFIG } from './config.js';
-import { state, on, emit, changed, serializeDesign, loadDesign, addElement, resetHistory } from './state.js';
+import { state, on, emit, changed, normalizeProduct, serializeDesign, loadDesign, addElement, resetHistory } from './state.js';
 import { createViewer } from './viewer.js';
 import { initUI } from './ui.js';
 import { kvGet, kvSet } from './storage.js';
 
 registerSW({ immediate: true });
 
+const params = new URLSearchParams(window.location.search);
+if (params.get('embed') === '1') {
+  document.body.classList.add('embedded');
+}
+
+function applyProductSelection({ line, ref, audience }) {
+  if (audience) state.product.audience = audience;
+  if (line) state.product.line = line;
+  if (ref) state.product.reference = ref;
+  normalizeProduct(state.product);
+  emit('product');
+}
+
 async function boot() {
   const viewer = createViewer(document.getElementById('viewport'));
   const ui = initUI(viewer);
   window.__estampa = { state, viewer };
+
+  // Escuchar selección de prenda o apertura de carrito desde la landing page integrada
+  window.addEventListener('message', (e) => {
+    const msg = e.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'decero-select-product') {
+      applyProductSelection(msg);
+      ui.showTab('product');
+      viewer.resize();
+    } else if (msg.type === 'decero-open-cart') {
+      ui.openCart();
+    }
+  });
 
   // Esperar modelo 3D y fuentes empaquetadas
   await Promise.all([
@@ -38,13 +64,22 @@ async function boot() {
     // Diseño inicial limpio estilo estudio
     emit('product');
     addElement({
-      type: 'text', text: 'DECERO\nSTUDIO', font: 'Anton', color: '#111827', strokeColor: '#000000', strokeW: 0,
+      type: 'text', text: 'DE CERO\nSTUDIO', font: 'Anton', color: '#161513', strokeColor: '#000000', strokeW: 0,
       curve: 0, spacing: 4, align: 'center', x: 0, y: -0.32, s: 1.3,
     }, 'front');
     state.selectedId = null;
     resetHistory();
     changed(true);
   }
+
+  // Si viene una prenda específica por URL (?line=...&ref=...&audience=...) la aplica inmediatamente
+  const qLine = params.get('line');
+  const qRef = params.get('ref');
+  const qAudience = params.get('audience');
+  if (qLine || qRef || qAudience) {
+    applyProductSelection({ line: qLine, ref: qRef, audience: qAudience });
+  }
+
   changed(true);
   ui.showTab('product');
 

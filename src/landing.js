@@ -26,6 +26,7 @@ const heroTagline = $('#hero-garment-tagline');
 const heroPrice = $('#hero-garment-price');
 const heroSpecs = $('#hero-garment-specs');
 const heroThumbs = $('#hero-thumbs');
+const heroTry3d = $('#hero-try-3d');
 
 // Empezamos destacando Qatar (08) o la primera referencia
 let heroIndex = Math.max(0, ALL_GARMENTS.findIndex((g) => g.id === 'qatar-oversize'));
@@ -41,6 +42,14 @@ function renderHeroGarment(idx) {
   heroTitle.textContent = g.label;
   heroTagline.textContent = g.tagline || '';
   heroPrice.textContent = money(g.price);
+
+  if (heroTry3d) {
+    const aud = g.audiences[0] || 'Hombre';
+    heroTry3d.dataset.line = g.lineId;
+    heroTry3d.dataset.ref = g.id;
+    heroTry3d.dataset.audience = aud;
+    heroTry3d.href = `/personalizador.html?line=${encodeURIComponent(g.lineId)}&ref=${encodeURIComponent(g.id)}&audience=${encodeURIComponent(aud)}`;
+  }
 
   heroSpecs.innerHTML = `
     <span class="spec-chip">${g.gsm}</span>
@@ -143,7 +152,14 @@ function renderCatalog() {
             <span class="prod-price">${money(ref.price)}</span>
             <small>Prenda sin estampado</small>
           </div>
-          <a class="prod-link" href="/personalizador.html">
+          <a
+            class="prod-link"
+            href="/personalizador.html?line=${encodeURIComponent(ref.lineId)}&ref=${encodeURIComponent(ref.id)}&audience=${encodeURIComponent(ref.audiences[0] || 'Hombre')}"
+            data-open-studio
+            data-line="${ref.lineId}"
+            data-ref="${ref.id}"
+            data-audience="${ref.audiences[0] || 'Hombre'}"
+          >
             <span>Personalizar</span>
             ${ARROW_SVG}
           </a>
@@ -200,3 +216,110 @@ CONFIG.printSpaces.forEach((sp) => {
 // 4. Año actual en el footer
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+// 5. Integración del Diseñador 3D conservando la barra superior DE CERO
+const studioView = $('#personalizador-view');
+const studioFrame = $('#studio-frame');
+const navStudioBtn = $('#nav-studio-btn');
+const navBackBtn = $('#nav-back-btn');
+const navCartBtn = $('#nav-cart-btn');
+const navCartCount = $('#nav-cart-count');
+
+let studioLoaded = false;
+
+function openStudio({ line = '', ref = '', audience = '' } = {}, pushHash = true) {
+  document.body.classList.add('studio-open');
+  studioView.hidden = false;
+  navStudioBtn.hidden = true;
+  navBackBtn.hidden = false;
+  navCartBtn.hidden = false;
+
+  const qs = new URLSearchParams({ embed: '1' });
+  if (line) qs.set('line', line);
+  if (ref) qs.set('ref', ref);
+  if (audience) qs.set('audience', audience);
+
+  if (!studioLoaded) {
+    studioFrame.src = `/personalizador.html?${qs.toString()}`;
+    studioLoaded = true;
+  } else if (line || ref || audience) {
+    studioFrame.contentWindow?.postMessage(
+      { type: 'decero-select-product', line, ref, audience },
+      '*',
+    );
+  }
+
+  if (pushHash && window.location.hash !== '#personalizador') {
+    history.pushState({ studio: true }, '', '#personalizador');
+  }
+}
+
+function closeStudio(scrollTarget = null) {
+  document.body.classList.remove('studio-open');
+  studioView.hidden = true;
+  navStudioBtn.hidden = false;
+  navBackBtn.hidden = true;
+  navCartBtn.hidden = true;
+
+  if (scrollTarget) {
+    const el = document.querySelector(scrollTarget);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Interceptar clics en cualquier botón/enlace "Personalizar" o "Diseñar en 3D"
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-open-studio]');
+  if (!trigger) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  openStudio({
+    line: trigger.dataset.line || '',
+    ref: trigger.dataset.ref || '',
+    audience: trigger.dataset.audience || '',
+  });
+});
+
+// Botón "Volver al catálogo" en la barra superior
+navBackBtn?.addEventListener('click', () => {
+  closeStudio('#catalogo');
+  if (window.location.hash === '#personalizador') {
+    history.replaceState(null, '', '#catalogo');
+  }
+});
+
+// Clic en el logo o enlaces de navegación regresa a la sección de la landing
+$$('.nav-wrap a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('studio-open')) return;
+    e.preventDefault();
+    const target = link.getAttribute('href');
+    closeStudio(target);
+    history.replaceState(null, '', target);
+  });
+});
+
+// Carrito sincronizado en la barra superior
+navCartBtn?.addEventListener('click', () => {
+  studioFrame.contentWindow?.postMessage({ type: 'decero-open-cart' }, '*');
+});
+
+window.addEventListener('message', (e) => {
+  const msg = e.data;
+  if (msg && msg.type === 'decero-cart-count' && navCartCount) {
+    navCartCount.textContent = String(msg.count ?? 0);
+  }
+});
+
+// Soporte para botón Atrás / Adelante del navegador y acceso directo por hash #personalizador
+window.addEventListener('popstate', () => {
+  if (window.location.hash === '#personalizador') {
+    openStudio({}, false);
+  } else if (document.body.classList.contains('studio-open')) {
+    closeStudio(window.location.hash || '#inicio');
+  }
+});
+
+if (window.location.hash === '#personalizador') {
+  openStudio({}, false);
+}

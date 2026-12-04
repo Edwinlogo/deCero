@@ -487,19 +487,22 @@ const kidsPos = normalOnlySmooth(kidsSculpted, base.idx, 35, 0.45, -0.32);
 const kidsNorm = computeWeldedNormals(kidsPos, base.idx);
 writeGLB(path.join(OUT_DIR, 'shirt_kids.glb'), 'T_Shirt_kids', kidsPos, kidsNorm, base.uv, base.idx);
 
-// 3) Crop top de mujer: silueta femenina + corte limpio por encima de cintura
+// 3) Crop top de mujer: silueta femenina más corta (un poco arriba del ombligo) con caída boxy suave
 const cropBase = new Float32Array(womenPos.length);
 for (let i = 0; i < womenPos.length / 3; i++) {
   let x = womenPos[i * 3];
   let y = womenPos[i * 3 + 1];
   let z = womenPos[i * 3 + 2];
-  const lowT = smoothstep(0.02, -0.105, y);
-  x *= 1 - 0.025 * lowT;
-  z *= 1 - 0.025 * lowT;
+  // Corte moderno ligeramente suelto hacia el ruedo (estilo crop top real)
+  const ax = Math.abs(x);
+  const torsoMask = 1 - smoothstep(0.15, 0.21, ax);
+  const lowT = smoothstep(0.04, -0.072, y) * torsoMask;
+  x *= 1 + 0.035 * lowT;
+  z *= 1 + 0.02 * lowT;
   cropBase[i * 3] = x;
   cropBase[i * 3 + 1] = y;
   cropBase[i * 3 + 2] = z;
 }
-const clipped = clipMeshAtY(cropBase, base.uv, base.idx, -0.102);
+const clipped = clipMeshAtY(cropBase, base.uv, base.idx, -0.068);
 const cropNorm = computeWeldedNormals(clipped.pos, clipped.idx);
 writeGLB(path.join(OUT_DIR, 'shirt_crop.glb'), 'CropTop_women', clipped.pos, cropNorm, clipped.uv, clipped.idx);
