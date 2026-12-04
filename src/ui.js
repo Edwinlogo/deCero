@@ -1,5 +1,5 @@
 // Interfaz de usuario: flotantes laterales, maximizar 3D, prenda por línea, diseño, capas y liquidación de precio.
-import { CONFIG, getLine, getReference, getSizesForAudience, getPrintSpace, money } from './config.js';
+import { CONFIG, getLine, getReference, getReferenceSizes, getReferenceColors, getPrintSpace, money } from './config.js';
 import {
   state, ALL_SIDES, SIDE_LABELS, allElements, defaultProduct, normalizeProduct, on, emit, images, selected, addElement, removeElement, selectElement, duplicateElement, moveLayer, clearAll,
   commit, changed, undo, redo, canUndo, canRedo, priceInfo, registerImage, newId, serializeDesign, loadDesign, loadImage,
@@ -123,22 +123,19 @@ export function initUI(viewer) {
   });
 
   const sw = $('#swatches');
-  CONFIG.colors.forEach((c) => {
-    sw.append(h('button', {
-      class: 'swatch', style: `background:${c.hex}`, title: c.name, 'data-hex': c.hex, 'aria-label': c.name,
-      onclick: () => { state.product.color = c.hex; emit('product'); },
-    }));
-  });
-
   const collarSw = $('#collar-swatches');
-  CONFIG.colors.forEach((c) => {
-    collarSw.append(h('button', {
-      class: 'swatch', style: `background:${c.hex}`, title: c.name, 'data-chex': c.hex, 'aria-label': c.name,
-      onclick: () => { state.product.collarColor = c.hex; emit('product'); },
-    }));
-  });
 
   const colorLabel = (hex) => CONFIG.colors.find((c) => c.hex.toLowerCase() === (hex || '').toLowerCase())?.name || hex;
+  const activeColorLabel = (ref, p) => {
+    const opts = getReferenceColors(ref);
+    const lc = (v) => (v || '').toLowerCase();
+    if (ref.combinedCollarColors) {
+      const m = opts.find((o) => lc(o.hex) === lc(p.color) && lc(o.collarHex) === lc(p.collarColor));
+      if (m) return m.name;
+    }
+    const m = opts.find((o) => lc(o.hex) === lc(p.color));
+    return m ? m.name : colorLabel(p.color);
+  };
 
   function renderProduct() {
     const p = normalizeProduct(state.product);
@@ -185,24 +182,57 @@ export function initUI(viewer) {
       );
     }
 
-    // Color principal (solo las 17 opciones)
+    // Colores estrictamente limitados al catálogo de la prenda seleccionada
+    const colorOpts = getReferenceColors(ref);
     const activeHex = p.color.toLowerCase();
-    $$('#swatches .swatch[data-hex]').forEach((b) => b.classList.toggle('active', b.dataset.hex.toLowerCase() === activeHex));
-    $('#color-name').textContent = colorLabel(p.color);
+    const activeCollarHex = (p.collarColor || p.color).toLowerCase();
+    sw.innerHTML = '';
+    colorOpts.forEach((opt) => {
+      const isAct = ref.combinedCollarColors
+        ? opt.hex.toLowerCase() === activeHex && (opt.collarHex || opt.hex).toLowerCase() === activeCollarHex
+        : opt.hex.toLowerCase() === activeHex;
+      sw.append(h('button', {
+        class: 'swatch' + (opt.ring ? ' ring' : '') + (isAct ? ' active' : ''),
+        style: opt.ring ? `background:${opt.hex};border-color:${opt.ring}` : `background:${opt.hex}`,
+        title: opt.name,
+        'aria-label': opt.name,
+        onclick: () => {
+          state.product.color = opt.hex;
+          if (ref.combinedCollarColors) state.product.collarColor = opt.collarHex || opt.hex;
+          emit('product');
+        },
+      }));
+    });
+    const colorNameEl = $('#color-name');
+    colorNameEl.innerHTML = '';
+    colorNameEl.append(document.createTextNode(activeColorLabel(ref, p)));
+    if (ref.colorNote) {
+      colorNameEl.append(h('div', { class: 'color-note-panel', text: ref.colorNote }));
+    }
 
-    // Color del cuello (solo en referencias Cuello colores normal / crop top)
+    // Color del cuello (sólo para Cuello de Colores, limitado a sus colores de catálogo)
     const collarBlock = $('#collar-color-block');
-    collarBlock.hidden = !ref.customCollar;
-    if (ref.customCollar) {
-      const cHex = (p.collarColor || p.color).toLowerCase();
-      $$('#collar-swatches .swatch[data-chex]').forEach((b) => b.classList.toggle('active', b.dataset.chex.toLowerCase() === cHex));
+    const showSeparateCollar = Boolean(ref.customCollar && !ref.combinedCollarColors);
+    collarBlock.hidden = !showSeparateCollar;
+    if (showSeparateCollar) {
+      collarSw.innerHTML = '';
+      colorOpts.forEach((opt) => {
+        const isAct = opt.hex.toLowerCase() === activeCollarHex;
+        collarSw.append(h('button', {
+          class: 'swatch' + (isAct ? ' active' : ''),
+          style: `background:${opt.hex}`,
+          title: opt.name,
+          'aria-label': opt.name,
+          onclick: () => { state.product.collarColor = opt.hex; emit('product'); },
+        }));
+      });
       $('#collar-color-name').textContent = colorLabel(p.collarColor);
     }
 
-    // Tallas (niños vs adulto)
+    // Tallas estrictamente limitadas al catálogo de la prenda seleccionada
     const sizesBox = $('#sizes');
     sizesBox.innerHTML = '';
-    const sizes = getSizesForAudience(p.audience);
+    const sizes = getReferenceSizes(ref, p.audience);
     sizes.forEach((s) => {
       sizesBox.append(h('button', {
         class: s === p.size ? 'active' : '',
@@ -228,8 +258,8 @@ export function initUI(viewer) {
       ['Línea', line.label],
       ['Referencia', ref.label],
       ...(ref.composition ? [['Tela', `${ref.composition}${ref.gsm ? ` · ${ref.gsm}` : ''}`]] : []),
-      ['Color', colorLabel(p.color)],
-      ...(ref.customCollar ? [['Color del cuello', colorLabel(p.collarColor)]] : []),
+      ['Color', activeColorLabel(ref, p)],
+      ...(ref.customCollar && !ref.combinedCollarColors ? [['Color del cuello', colorLabel(p.collarColor)]] : []),
       ['Talla', p.size],
       ['Estampados', (() => {
         const count = allElements().filter((e) => !e.hidden).length;
@@ -854,8 +884,8 @@ export function initUI(viewer) {
   const describe = (p) => {
     const line = getLine(p.line);
     const ref = getReference(p.line, p.reference);
-    const collarPart = ref.customCollar ? ` · Cuello ${colorLabel(p.collarColor)}` : '';
-    return `${line.label} · ${ref.label} · ${p.audience} · Talla ${p.size} · ${colorLabel(p.color)}${collarPart}`;
+    const collarPart = ref.customCollar && !ref.combinedCollarColors ? ` · Cuello ${colorLabel(p.collarColor)}` : '';
+    return `${line.label} · ${ref.label} · ${p.audience} · Talla ${p.size} · ${activeColorLabel(ref, p)}${collarPart}`;
   };
 
   function renderCart() {

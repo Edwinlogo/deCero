@@ -1,5 +1,5 @@
 // Estado global del editor + eventos + historial (deshacer / rehacer).
-import { CONFIG, getLine, getReference, getSizesForAudience, getPrintSpace } from './config.js';
+import { CONFIG, getLine, getReference, getReferenceSizes, getReferenceColors, getPrintSpace } from './config.js';
 import { getElementSizeCm, fitPrintSpaceForElement, isAutoSpace } from './render2d.js';
 
 const listeners = {};
@@ -40,15 +40,35 @@ export function normalizeProduct(p) {
     ref = line.references.find((r) => r.audiences.includes(p.audience)) || line.references[0];
     p.reference = ref.id;
   }
-  const sizes = getSizesForAudience(p.audience);
+  const sizes = getReferenceSizes(ref, p.audience);
   if (!sizes.includes(p.size)) {
-    p.size = p.audience === 'Niños' ? sizes[1] : 'M';
+    p.size = sizes.includes('M') ? 'M' : sizes[0];
   }
-  if (!CONFIG.colors.some((c) => c.hex.toLowerCase() === (p.color || '').toLowerCase())) {
-    p.color = CONFIG.colors.find((c) => c.name === 'Blanco')?.hex || CONFIG.colors[0].hex;
-  }
-  if (!CONFIG.colors.some((c) => c.hex.toLowerCase() === (p.collarColor || '').toLowerCase())) {
-    p.collarColor = CONFIG.colors.find((c) => c.name === 'Negro')?.hex || CONFIG.colors[0].hex;
+  const colorOpts = getReferenceColors(ref);
+  const lc = (v) => (v || '').toLowerCase();
+  if (ref.combinedCollarColors) {
+    let match = colorOpts.find((c) => lc(c.hex) === lc(p.color) && lc(c.collarHex) === lc(p.collarColor));
+    if (!match) match = colorOpts.find((c) => lc(c.hex) === lc(p.color));
+    if (!match) {
+      match = colorOpts.find((c) => lc(c.hex) === lc(ref.defaultColor) && lc(c.collarHex) === lc(ref.defaultCollarColor)) || colorOpts[0];
+    }
+    if (match) {
+      p.color = match.hex;
+      p.collarColor = match.collarHex || match.hex;
+    }
+  } else {
+    if (!colorOpts.some((c) => lc(c.hex) === lc(p.color))) {
+      const def = colorOpts.find((c) => lc(c.hex) === lc(ref.defaultColor)) || colorOpts[0];
+      p.color = def ? def.hex : CONFIG.colors[0].hex;
+    }
+    if (ref.customCollar) {
+      if (!colorOpts.some((c) => lc(c.hex) === lc(p.collarColor))) {
+        const defCollar = colorOpts.find((c) => lc(c.hex) === lc(ref.defaultCollarColor)) || colorOpts[0];
+        p.collarColor = defCollar ? defCollar.hex : p.color;
+      }
+    } else if (!CONFIG.colors.some((c) => lc(c.hex) === lc(p.collarColor))) {
+      p.collarColor = CONFIG.colors.find((c) => c.name === 'Negro')?.hex || CONFIG.colors[0].hex;
+    }
   }
   p.printSpace = 'especial';
   return p;

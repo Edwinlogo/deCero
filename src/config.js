@@ -12,7 +12,7 @@ export const CONFIG = {
     bulkMinQty: 6, // descuento por volumen desde esta cantidad
     bulkDiscount: 0.12,
   },
-  adultSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+  adultSizes: ['S', 'M', 'L', 'XL'],
   kidsSizes: ['2 - 4', '6 - 8', '10 - 12', '14 - 16'],
   printSpaces: [
     { id: 'pequeno', label: 'Pequeño', desc: '7cm × 7cm', w: 0.4, h: 0.4, price: 4500, unlimited: false },
@@ -40,6 +40,7 @@ export const CONFIG = {
           inventoryColors: [],
           colorNote: 'Consulta colores y tallas con tu asesor.',
           audiences: ['Hombre', 'Mujer'],
+          sizes: ['Consultar con asesor'],
           defaultAudience: 'Hombre',
           defaultColor: '#2563c9',
           fit: 'regular',
@@ -56,6 +57,7 @@ export const CONFIG = {
           image: '/images/algodon-licrado.png',
           inventoryColors: ['Blanco', 'Negro', 'Rojo', 'Verde', 'Azul', 'Rosado'],
           audiences: ['Hombre', 'Mujer'],
+          sizes: ['S', 'M', 'L', 'XL'],
           defaultAudience: 'Hombre',
           defaultColor: '#1f7a4c',
           fit: 'regular',
@@ -72,8 +74,9 @@ export const CONFIG = {
           image: '/images/camiseta-infantil.png',
           inventoryColors: ['Rosado', 'Blanco', 'Verde'],
           audiences: ['Niños'],
+          sizes: ['2 - 4', '6 - 8', '10 - 12', '14 - 16'],
           defaultAudience: 'Niños',
-          defaultColor: '#c81e2b',
+          defaultColor: '#ec6b9e',
           fit: 'kids',
         },
       ],
@@ -96,6 +99,7 @@ export const CONFIG = {
           image: '/images/tela-fria.png',
           inventoryColors: ['Rosado', 'Verde', 'Gris', 'Azul petróleo', 'Azul bebé', 'Negro', 'Blanco', 'Hueso'],
           audiences: ['Hombre', 'Mujer'],
+          sizes: ['S', 'M', 'L', 'XL'],
           defaultAudience: 'Hombre',
           defaultColor: '#f7f7f5',
           fit: 'regular',
@@ -113,6 +117,7 @@ export const CONFIG = {
           inventoryColors: ['Rosado piel', 'Verde', 'Rojo', 'Azul oscuro', 'Rosado bebé', 'Negro', 'Blanco'],
           colorNote: 'Hueso: consulta disponibilidad.',
           audiences: ['Hombre', 'Mujer'],
+          sizes: ['S', 'M', 'L', 'XL'],
           defaultAudience: 'Hombre',
           defaultColor: '#17181b',
           fit: 'heavy',
@@ -129,6 +134,7 @@ export const CONFIG = {
           image: '/images/blusa-dama.png',
           inventoryColors: ['Rojo', 'Verde', 'Blanco', 'Azul', 'Rosado'],
           audiences: ['Mujer'],
+          sizes: ['S', 'M', 'L', 'XL'],
           defaultAudience: 'Mujer',
           defaultColor: '#ec6b9e',
           fit: 'fitted',
@@ -153,6 +159,7 @@ export const CONFIG = {
           image: '/images/tela-pesada-265.png',
           inventoryColors: ['Rosado piel', 'Verde', 'Rojo', 'Azul', 'Negro', 'Blanco'],
           audiences: ['Hombre', 'Mujer'],
+          sizes: ['S', 'M', 'L', 'XL'],
           defaultAudience: 'Hombre',
           defaultColor: '#c81e2b',
           fit: 'heavy',
@@ -170,6 +177,7 @@ export const CONFIG = {
           inventoryColors: ['Blanco', 'Hueso', 'Beige', 'Azul', 'Café', 'Negro'],
           colorNote: 'Azul: consulta los tonos con tu asesor.',
           audiences: ['Hombre', 'Mujer'],
+          sizes: ['S', 'M', 'L', 'XL'],
           defaultAudience: 'Hombre',
           defaultColor: '#5c3b28',
           fit: 'oversize',
@@ -185,7 +193,8 @@ export const CONFIG = {
           sizesLabel: 'S/M · L/XL | Dama',
           image: '/images/cuello-colores.png',
           inventoryColors: ['Amarillo', 'Azul', 'Rosado', 'Blanco'],
-          audiences: ['Hombre', 'Mujer'],
+          audiences: ['Mujer'],
+          sizes: ['S/M', 'L/XL'],
           defaultAudience: 'Mujer',
           defaultColor: '#f7f7f5',
           defaultCollarColor: '#ec6b9e',
@@ -212,11 +221,13 @@ export const CONFIG = {
             { name: 'Blanco gris', hex: '#f7f7f5', ring: '#8e949c' },
           ],
           audiences: ['Mujer'],
+          sizes: ['Única'],
           defaultAudience: 'Mujer',
-          defaultColor: '#d6c29f',
+          defaultColor: '#5c3b28',
           defaultCollarColor: '#5c3b28',
           fit: 'crop',
           customCollar: true,
+          combinedCollarColors: true,
         },
       ],
     },
@@ -280,6 +291,38 @@ export function getReference(lineId, refId) {
 
 export function getSizesForAudience(audience) {
   return audience === 'Niños' ? CONFIG.kidsSizes : CONFIG.adultSizes;
+}
+
+export function getReferenceSizes(ref, audience) {
+  if (Array.isArray(ref?.sizes) && ref.sizes.length) return ref.sizes;
+  return getSizesForAudience(audience);
+}
+
+export function getReferenceColors(ref) {
+  if (!ref || !Array.isArray(ref.inventoryColors) || ref.inventoryColors.length === 0) {
+    return CONFIG.colors.map((c) => ({ name: c.name, hex: c.hex, collarHex: null, ring: null }));
+  }
+  const byName = new Map(CONFIG.colors.map((c) => [c.name.toLowerCase(), c]));
+  return ref.inventoryColors
+    .map((entry) => {
+      if (typeof entry === 'string') {
+        const found = byName.get(entry.toLowerCase());
+        if (!found) return null;
+        return {
+          name: found.name,
+          hex: found.hex,
+          collarHex: ref.combinedCollarColors ? found.hex : null,
+          ring: null,
+        };
+      }
+      return {
+        name: entry.name,
+        hex: entry.hex,
+        collarHex: entry.ring || entry.hex,
+        ring: entry.ring || null,
+      };
+    })
+    .filter(Boolean);
 }
 
 export function getPrintSpace(spaceId) {
