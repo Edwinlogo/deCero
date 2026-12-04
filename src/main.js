@@ -11,7 +11,7 @@ import '@fontsource/permanent-marker/latin-400.css';
 import './style.css';
 import { registerSW } from 'virtual:pwa-register';
 
-import { CONFIG } from './config.js';
+import { CONFIG, getReference } from './config.js';
 import { state, on, emit, changed, normalizeProduct, serializeDesign, loadDesign, addElement, resetHistory } from './state.js';
 import { createViewer } from './viewer.js';
 import { initUI } from './ui.js';
@@ -24,10 +24,29 @@ if (params.get('embed') === '1') {
   document.body.classList.add('embedded');
 }
 
-function applyProductSelection({ line, ref, audience }) {
+function contrastInk(hex) {
+  const n = parseInt((hex || '#ffffff').slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? '#161513' : '#f7f7f5';
+}
+
+function applyProductSelection({ line, ref, audience, color, collarColor, size }) {
   if (audience) state.product.audience = audience;
   if (line) state.product.line = line;
   if (ref) state.product.reference = ref;
+  normalizeProduct(state.product);
+  const refObj = getReference(state.product.line, state.product.reference);
+  if (color) {
+    state.product.color = color;
+  } else if (refObj.defaultColor) {
+    state.product.color = refObj.defaultColor;
+  }
+  if (collarColor) {
+    state.product.collarColor = collarColor;
+  } else if (refObj.defaultCollarColor) {
+    state.product.collarColor = refObj.defaultCollarColor;
+  }
+  if (size) state.product.size = size;
   normalizeProduct(state.product);
   emit('product');
 }
@@ -37,11 +56,15 @@ async function boot() {
   const ui = initUI(viewer);
   window.__estampa = { state, viewer };
 
+  let bootDone = false;
+  let pendingSelection = null;
+
   // Escuchar selección de prenda o apertura de carrito desde la landing page integrada
   window.addEventListener('message', (e) => {
     const msg = e.data;
     if (!msg || typeof msg !== 'object') return;
     if (msg.type === 'decero-select-product') {
+      if (!bootDone) pendingSelection = msg;
       applyProductSelection(msg);
       ui.showTab('product');
       viewer.resize();
@@ -56,30 +79,43 @@ async function boot() {
     ...CONFIG.fonts.map((f) => document.fonts.load(`100px "${f.family}"`).catch(() => null)),
   ]);
 
+  const qSelection = {
+    line: params.get('line'),
+    ref: params.get('ref'),
+    audience: params.get('audience'),
+    color: params.get('color'),
+    collarColor: params.get('collarColor'),
+    size: params.get('size'),
+  };
+  const hasQuerySelection = Object.values(qSelection).some(Boolean);
+
   // Recupera el borrador anterior (v3) o carga el diseño inicial
   const draft = await kvGet('draft', null);
-  if (draft && draft.v >= 3 && (draft.elements?.front?.length || draft.elements?.back?.length || draft.product)) {
+  const hasDraft = Boolean(draft && draft.v >= 3 && (draft.elements?.front?.length || draft.elements?.back?.length || draft.product));
+  if (hasDraft) {
     await loadDesign(draft);
   } else {
-    // Diseño inicial limpio estilo estudio
     emit('product');
+  }
+
+  // Si viene una prenda específica por URL o mensaje desde el catálogo, conserva todas sus características
+  if (pendingSelection) {
+    applyProductSelection(pendingSelection);
+    pendingSelection = null;
+  } else if (hasQuerySelection) {
+    applyProductSelection(qSelection);
+  }
+
+  if (!hasDraft) {
     addElement({
-      type: 'text', text: 'DE CERO\nSTUDIO', font: 'Anton', color: '#161513', strokeColor: '#000000', strokeW: 0,
+      type: 'text', text: 'DE CERO\nSTUDIO', font: 'Anton', color: contrastInk(state.product.color), strokeColor: '#000000', strokeW: 0,
       curve: 0, spacing: 4, align: 'center', x: 0, y: -0.32, s: 1.3,
     }, 'front');
     state.selectedId = null;
     resetHistory();
-    changed(true);
   }
 
-  // Si viene una prenda específica por URL (?line=...&ref=...&audience=...) la aplica inmediatamente
-  const qLine = params.get('line');
-  const qRef = params.get('ref');
-  const qAudience = params.get('audience');
-  if (qLine || qRef || qAudience) {
-    applyProductSelection({ line: qLine, ref: qRef, audience: qAudience });
-  }
-
+  bootDone = true;
   changed(true);
   ui.showTab('product');
 

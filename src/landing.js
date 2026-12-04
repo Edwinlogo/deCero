@@ -31,6 +31,18 @@ const heroTry3d = $('#hero-try-3d');
 // Empezamos destacando Qatar (08) o la primera referencia
 let heroIndex = Math.max(0, ALL_GARMENTS.findIndex((g) => g.id === 'qatar-oversize'));
 
+function buildStudioUrl({ line = '', ref = '', audience = '', color = '', collarColor = '' } = {}, embed = false) {
+  const qs = new URLSearchParams();
+  if (embed) qs.set('embed', '1');
+  if (line) qs.set('line', line);
+  if (ref) qs.set('ref', ref);
+  if (audience) qs.set('audience', audience);
+  if (color) qs.set('color', color);
+  if (collarColor) qs.set('collarColor', collarColor);
+  const query = qs.toString();
+  return query ? `/personalizador.html?${query}` : '/personalizador.html';
+}
+
 function renderHeroGarment(idx) {
   heroIndex = (idx + ALL_GARMENTS.length) % ALL_GARMENTS.length;
   const g = ALL_GARMENTS[heroIndex];
@@ -44,11 +56,15 @@ function renderHeroGarment(idx) {
   heroPrice.textContent = money(g.price);
 
   if (heroTry3d) {
-    const aud = g.audiences[0] || 'Hombre';
+    const aud = g.defaultAudience || g.audiences[0] || 'Hombre';
+    const color = g.defaultColor || '';
+    const collarColor = g.defaultCollarColor || '';
     heroTry3d.dataset.line = g.lineId;
     heroTry3d.dataset.ref = g.id;
     heroTry3d.dataset.audience = aud;
-    heroTry3d.href = `/personalizador.html?line=${encodeURIComponent(g.lineId)}&ref=${encodeURIComponent(g.id)}&audience=${encodeURIComponent(aud)}`;
+    heroTry3d.dataset.color = color;
+    heroTry3d.dataset.collarColor = collarColor;
+    heroTry3d.href = buildStudioUrl({ line: g.lineId, ref: g.id, audience: aud, color, collarColor });
   }
 
   heroSpecs.innerHTML = `
@@ -86,9 +102,9 @@ function renderColorSwatches(ref) {
     .map((entry) => {
       if (typeof entry === 'string') {
         const hex = COLOR_HEX.get(entry.toLowerCase()) || '#d6c29f';
-        return `<span class="color-dot" style="background:${hex}" title="${entry}" aria-label="${entry}"></span>`;
+        return `<button type="button" class="color-dot" data-color-hex="${hex}" data-color-name="${entry}" style="background:${hex}" title="${entry}" aria-label="Elegir color ${entry}"></button>`;
       }
-      return `<span class="color-dot ring" style="background:${entry.hex};border-color:${entry.ring}" title="${entry.name}" aria-label="${entry.name}"></span>`;
+      return `<button type="button" class="color-dot ring" data-color-hex="${entry.hex}" data-collar-hex="${entry.ring}" data-color-name="${entry.name}" style="background:${entry.hex};border-color:${entry.ring}" title="${entry.name}" aria-label="Elegir color ${entry.name}"></button>`;
     })
     .join('');
 
@@ -112,6 +128,9 @@ function renderCatalog() {
       : ALL_GARMENTS.filter((g) => g.lineId === activeLine);
 
   items.forEach((ref) => {
+    const defaultAud = ref.defaultAudience || ref.audiences[0] || 'Hombre';
+    const defaultColor = ref.defaultColor || '';
+    const defaultCollar = ref.defaultCollarColor || '';
     const card = document.createElement('article');
     card.className = 'prod-card';
     card.innerHTML = `
@@ -154,11 +173,13 @@ function renderCatalog() {
           </div>
           <a
             class="prod-link"
-            href="/personalizador.html?line=${encodeURIComponent(ref.lineId)}&ref=${encodeURIComponent(ref.id)}&audience=${encodeURIComponent(ref.audiences[0] || 'Hombre')}"
+            href="${buildStudioUrl({ line: ref.lineId, ref: ref.id, audience: defaultAud, color: defaultColor, collarColor: defaultCollar })}"
             data-open-studio
             data-line="${ref.lineId}"
             data-ref="${ref.id}"
-            data-audience="${ref.audiences[0] || 'Hombre'}"
+            data-audience="${defaultAud}"
+            data-color="${defaultColor}"
+            data-collar-color="${defaultCollar}"
           >
             <span>Personalizar</span>
             ${ARROW_SVG}
@@ -166,6 +187,29 @@ function renderCatalog() {
         </div>
       </div>
     `;
+    const link = $('.prod-link', card);
+    $$('.color-dot[data-color-hex]', card).forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const wasActive = dot.classList.contains('active');
+        $$('.color-dot', card).forEach((d) => d.classList.remove('active'));
+        let nextColor = defaultColor;
+        let nextCollar = defaultCollar;
+        if (!wasActive) {
+          dot.classList.add('active');
+          nextColor = dot.dataset.colorHex || defaultColor;
+          nextCollar = dot.dataset.collarHex || (ref.customCollar ? nextColor : defaultCollar);
+        }
+        link.dataset.color = nextColor;
+        link.dataset.collarColor = nextCollar;
+        link.href = buildStudioUrl({
+          line: ref.lineId,
+          ref: ref.id,
+          audience: defaultAud,
+          color: nextColor,
+          collarColor: nextCollar,
+        });
+      });
+    });
     catalogGrid.append(card);
   });
 }
@@ -227,24 +271,20 @@ const navCartCount = $('#nav-cart-count');
 
 let studioLoaded = false;
 
-function openStudio({ line = '', ref = '', audience = '' } = {}, pushHash = true) {
+function openStudio({ line = '', ref = '', audience = '', color = '', collarColor = '' } = {}, pushHash = true) {
   document.body.classList.add('studio-open');
   studioView.hidden = false;
   navStudioBtn.hidden = true;
   navBackBtn.hidden = false;
   navCartBtn.hidden = false;
 
-  const qs = new URLSearchParams({ embed: '1' });
-  if (line) qs.set('line', line);
-  if (ref) qs.set('ref', ref);
-  if (audience) qs.set('audience', audience);
-
+  const hasSelection = Boolean(line || ref || audience || color || collarColor);
   if (!studioLoaded) {
-    studioFrame.src = `/personalizador.html?${qs.toString()}`;
+    studioFrame.src = buildStudioUrl({ line, ref, audience, color, collarColor }, true);
     studioLoaded = true;
-  } else if (line || ref || audience) {
+  } else if (hasSelection) {
     studioFrame.contentWindow?.postMessage(
-      { type: 'decero-select-product', line, ref, audience },
+      { type: 'decero-select-product', line, ref, audience, color, collarColor },
       '*',
     );
   }
@@ -277,6 +317,8 @@ document.addEventListener('click', (e) => {
     line: trigger.dataset.line || '',
     ref: trigger.dataset.ref || '',
     audience: trigger.dataset.audience || '',
+    color: trigger.dataset.color || '',
+    collarColor: trigger.dataset.collarColor || '',
   });
 });
 

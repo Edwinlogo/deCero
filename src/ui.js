@@ -174,6 +174,17 @@ export function initUI(viewer) {
       h('small', { text: money(r.price) })));
     });
 
+    // Ficha de características de la prenda seleccionada (tela, gramaje y tallas)
+    const specsBox = $('#ref-specs');
+    if (specsBox) {
+      specsBox.innerHTML = '';
+      specsBox.append(
+        h('div', { class: 'ref-spec-item' }, h('span', { text: 'Tela' }), h('b', { text: ref.composition || '—' })),
+        h('div', { class: 'ref-spec-item' }, h('span', { text: 'Gramaje' }), h('b', { text: ref.gsm || '—' })),
+        ref.sizesLabel && h('div', { class: 'ref-spec-item' }, h('span', { text: 'Catálogo' }), h('b', { text: ref.sizesLabel })),
+      );
+    }
+
     // Color principal (solo las 17 opciones)
     const activeHex = p.color.toLowerCase();
     $$('#swatches .swatch[data-hex]').forEach((b) => b.classList.toggle('active', b.dataset.hex.toLowerCase() === activeHex));
@@ -216,6 +227,7 @@ export function initUI(viewer) {
       ['Público', p.audience],
       ['Línea', line.label],
       ['Referencia', ref.label],
+      ...(ref.composition ? [['Tela', `${ref.composition}${ref.gsm ? ` · ${ref.gsm}` : ''}`]] : []),
       ['Color', colorLabel(p.color)],
       ...(ref.customCollar ? [['Color del cuello', colorLabel(p.collarColor)]] : []),
       ['Talla', p.size],

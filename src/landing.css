@@ -707,12 +707,22 @@ body.studio-open .wa-float {
   gap: 6px;
 }
 .color-dot {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: 1px solid rgba(22, 21, 19, 0.22);
   display: inline-block;
   flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.color-dot:hover {
+  transform: scale(1.14);
+}
+.color-dot.active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink);
+  transform: scale(1.1);
 }
 .color-dot.ring {
   border-width: 3px;
