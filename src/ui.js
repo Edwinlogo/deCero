@@ -687,7 +687,9 @@ export function initUI(viewer) {
             onclick: (e) => { e.stopPropagation(); removeElement(el.id); },
           }),
         )),
-      h('div', { class: 'layer-size-row' }, h('span', { text: 'Área impresión' }), sizeSel),
+      h('div', { class: 'layer-size-row' },
+        h('span', { text: el.isBrandLogo ? 'Costo' : 'Área impresión' }),
+        el.isBrandLogo ? h('span', { class: 'brand-logo-free', text: `Logo DE CERO · Incluido (${money(0)})` }) : sizeSel),
       isExpanded ? buildLayerProps(el) : null);
 
       layersEl.append(card);

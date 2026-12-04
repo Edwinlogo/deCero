@@ -12,7 +12,7 @@ import './style.css';
 import { registerSW } from 'virtual:pwa-register';
 
 import { CONFIG, getReference } from './config.js';
-import { state, on, emit, changed, normalizeProduct, serializeDesign, loadDesign, addElement, resetHistory } from './state.js';
+import { state, on, emit, changed, normalizeProduct, serializeDesign, loadDesign, addElement, resetHistory, registerImage } from './state.js';
 import { createViewer } from './viewer.js';
 import { initUI } from './ui.js';
 import { kvGet, kvSet } from './storage.js';
@@ -24,10 +24,30 @@ if (params.get('embed') === '1') {
   document.body.classList.add('embedded');
 }
 
-function contrastInk(hex) {
-  const n = parseInt((hex || '#ffffff').slice(1), 16);
-  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? '#161513' : '#f7f7f5';
+const BRAND_LOGO_ID = 'brand-logo-decero';
+const BRAND_LOGO_SRC = '/images/logo-decero.png';
+
+function isLegacyDemoDraft(draft) {
+  if (!draft?.elements) return false;
+  const front = draft.elements.front || [];
+  const others = ['back', 'sleeveL', 'sleeveR'].reduce((n, s) => n + (draft.elements[s]?.length || 0), 0);
+  return others === 0 && front.length === 1 && front[0].type === 'text' && front[0].text === 'DE CERO\nSTUDIO';
+}
+
+async function addBrandDemoLogo() {
+  await registerImage(BRAND_LOGO_ID, BRAND_LOGO_SRC);
+  addElement({
+    type: 'image',
+    imgId: BRAND_LOGO_ID,
+    name: 'Logo DE CERO',
+    isBrandLogo: true,
+    spaceMode: 'auto',
+    x: 0,
+    y: -0.28,
+    s: 0.92,
+  }, 'front');
+  state.selectedId = null;
+  resetHistory();
 }
 
 function applyProductSelection({ line, ref, audience, color, collarColor, size }) {
@@ -89,11 +109,12 @@ async function boot() {
   };
   const hasQuerySelection = Object.values(qSelection).some(Boolean);
 
-  // Recupera el borrador anterior (v3) o carga el diseño inicial
+  // Recupera el borrador anterior (v3) o carga el diseño inicial con el logotipo de la marca
   const draft = await kvGet('draft', null);
   const hasDraft = Boolean(draft && draft.v >= 3 && (draft.elements?.front?.length || draft.elements?.back?.length || draft.product));
+  const upgradeLegacyDemo = hasDraft && isLegacyDemoDraft(draft);
   if (hasDraft) {
-    await loadDesign(draft);
+    await loadDesign(upgradeLegacyDemo ? { ...draft, elements: { front: [], back: [], sleeveL: [], sleeveR: [] } } : draft);
   } else {
     emit('product');
   }
@@ -106,13 +127,8 @@ async function boot() {
     applyProductSelection(qSelection);
   }
 
-  if (!hasDraft) {
-    addElement({
-      type: 'text', text: 'DE CERO\nSTUDIO', font: 'Anton', color: contrastInk(state.product.color), strokeColor: '#000000', strokeW: 0,
-      curve: 0, spacing: 4, align: 'center', x: 0, y: -0.32, s: 1.3,
-    }, 'front');
-    state.selectedId = null;
-    resetHistory();
+  if (!hasDraft || upgradeLegacyDemo) {
+    await addBrandDemoLogo();
   }
 
   bootDone = true;

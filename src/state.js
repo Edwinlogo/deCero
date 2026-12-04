@@ -86,7 +86,7 @@ export const state = {
   selectedId: null,
   side: 'front', // lado que mira a la cámara ('front' | 'back')
   guides: true,
-  bg: '#eceff4',
+  bg: '#000000',
 };
 
 /** Banco de imágenes: id -> { src, img, w, h } (los elementos sólo guardan el id). */
@@ -243,6 +243,13 @@ export function priceInfo(product = state.product, elements = state.elements) {
     sides.push(side);
     const sideLabel = SIDE_LABELS[side] || side;
     for (const el of visible) {
+      if (el.isBrandLogo) {
+        lines.push({
+          label: `Logo DE CERO (${sideLabel} · incluido)`,
+          amount: 0,
+        });
+        continue;
+      }
       const spaceId = isAutoSpace(el) ? fitPrintSpaceForElement(el) : (el.space || product.printSpace);
       const sp = getPrintSpace(spaceId);
       if (sp.unlimited) {

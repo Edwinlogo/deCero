@@ -319,7 +319,13 @@ function drawShape(ctx, el) {
   }
 }
 
-export function drawElement(ctx, el, ppu = PPU, cx = 0, cy = 0) {
+function isDarkHex(hex) {
+  const n = parseInt((hex || '#ffffff').slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 <= 0.45;
+}
+
+export function drawElement(ctx, el, ppu = PPU, cx = 0, cy = 0, invertBrand = false) {
   if (el.hidden) return;
   ctx.save();
   ctx.translate(cx + el.x * ppu, cy + el.y * ppu);
@@ -333,6 +339,7 @@ export function drawElement(ctx, el, ppu = PPU, cx = 0, cy = 0) {
       if (rec) {
         const { w, h } = localSize(el);
         if (el.flipX) ctx.scale(-1, 1);
+        if (el.isBrandLogo && invertBrand) ctx.filter = 'invert(1)';
         ctx.drawImage(rec.img, -w / 2, -h / 2, w, h);
       }
       break;
@@ -361,15 +368,15 @@ function visibleBounds(el) {
   return { w: Math.min(b.w, sp.w), h: Math.min(b.h, sp.h) };
 }
 
-function drawClippedElement(ctx, el, ppu = PPU, cx = 0, cy = 0, fallbackSpaceId = null) {
+function drawClippedElement(ctx, el, ppu = PPU, cx = 0, cy = 0, fallbackSpaceId = null, invertBrand = false) {
   if (el.hidden) return;
   if (isAutoSpace(el)) {
-    drawElement(ctx, el, ppu, cx, cy);
+    drawElement(ctx, el, ppu, cx, cy, invertBrand);
     return;
   }
   const sp = getEffectiveSpace(el, fallbackSpaceId);
   if (sp.unlimited) {
-    drawElement(ctx, el, ppu, cx, cy);
+    drawElement(ctx, el, ppu, cx, cy, invertBrand);
     return;
   }
   const w = sp.w * ppu;
@@ -380,7 +387,7 @@ function drawClippedElement(ctx, el, ppu = PPU, cx = 0, cy = 0, fallbackSpaceId 
   ctx.beginPath();
   ctx.rect(ex - w / 2, ey - h / 2, w, h);
   ctx.clip();
-  drawElement(ctx, el, ppu, cx, cy);
+  drawElement(ctx, el, ppu, cx, cy, invertBrand);
   ctx.restore();
 }
 
@@ -533,8 +540,9 @@ export function paintAtlas(ctx, { elements, product, guides = true, selectedId =
     );
     ctx.clip();
 
+    const darkShirt = isDarkHex(base);
     for (const el of list) {
-      drawClippedElement(ctx, el, PPU, cx, cy, product?.printSpace);
+      drawClippedElement(ctx, el, PPU, cx, cy, product?.printSpace, darkShirt);
     }
     if (guides) {
       const sel = list.find((e) => e.id === selectedId);

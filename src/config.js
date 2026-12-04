@@ -222,10 +222,10 @@ export const CONFIG = {
     },
   ],
   stageBgs: [
-    { name: 'Estudio Claro', hex: '#eceff4' },
+    { name: 'Negro', hex: '#000000' },
     { name: 'Estudio Oscuro', hex: '#181b22' },
+    { name: 'Estudio Claro', hex: '#eceff4' },
     { name: 'Arena Suave', hex: '#eeebe4' },
-    { name: 'Azul Hielo', hex: '#e2ebf6' },
   ],
   colors: [
     { name: 'Rosado', hex: '#ec6b9e' },
