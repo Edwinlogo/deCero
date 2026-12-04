@@ -6,22 +6,22 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'deCero · Camisas Personalizadas & Configurador 3D',
-        short_name: 'deCero',
+        short_name: 'DE CERO',
         description: 'Camisas personalizadas en Armenia, Quindío. Diseña tu prenda en nuestro configurador 3D en tiempo real.',
         lang: 'es',
-        theme_color: '#0b0f19',
-        background_color: '#0b0f19',
+        theme_color: '#F5F1EA',
+        background_color: '#F5F1EA',
         display: 'standalone',
         orientation: 'any',
         start_url: '/personalizador.html',
         scope: '/',
         categories: ['shopping', 'design'],
         icons: [
-          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           { src: '/pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
