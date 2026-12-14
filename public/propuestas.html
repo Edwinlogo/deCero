@@ -3,333 +3,359 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DE CERO · 5 Propuestas de Diseño (UI/UX Pro Max + Taste-Skill)</title>
+    <title>DE CERO · 5 Nuevas Propuestas (Taste-Skill + UI/UX Pro Max)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       /* =========================================================
-         SHELL DEL EXPLORADOR DE PROPUESTAS
+         SHELL DEL EXPLORADOR
          ========================================================= */
       * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; background: #111110; color: #f5f1ea; }
-      button { font: inherit; cursor: pointer; }
+      html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; background: #0d0d0c; color: #f5f1ea; }
+      button, select, input { font: inherit; }
+      button { cursor: pointer; }
       img { display: block; max-width: 100%; }
 
       .explorer-bar {
         position: sticky; top: 0; z-index: 100;
-        background: rgba(17, 17, 16, 0.94); backdrop-filter: blur(14px);
+        background: rgba(13, 13, 12, 0.94); backdrop-filter: blur(14px);
         border-bottom: 1px solid rgba(255,255,255,0.12);
         padding: 10px 18px;
-        display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       }
       .ex-brand { display: flex; align-items: center; gap: 10px; }
       .ex-badge {
         font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
         letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,0.1); color: #cfc0a8;
+        padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,0.1); color: #d6c8b2;
       }
       .ex-title { font-size: 13.5px; font-weight: 700; color: #fff; }
 
       .ex-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
       .ex-tab {
-        border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.78);
+        border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.8);
         padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
-        display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+        display: inline-flex; align-items: center; gap: 7px; transition: all 0.14s ease;
       }
-      .ex-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
-      .ex-tab.active { background: #f5f1ea; color: #161513; border-color: #f5f1ea; }
-      .ex-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.25); flex: none; }
+      .ex-tab:hover { background: rgba(255,255,255,0.12); color: #fff; }
+      .ex-tab.active { background: #ffffff; color: #111111; border-color: #ffffff; }
+      .ex-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.3); flex: none; }
 
-      .ex-tools { display: flex; align-items: center; gap: 8px; }
+      .ex-tools { display: flex; align-items: center; gap: 6px; }
       .ex-vp-btn {
         border: 1px solid rgba(255,255,255,0.18); background: transparent; color: rgba(255,255,255,0.75);
         padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
       }
-      .ex-vp-btn.active { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.4); }
+      .ex-vp-btn.active { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.45); }
 
-      /* Ficha técnica de la propuesta activa */
       .spec-strip {
-        background: #191917; border-bottom: 1px solid rgba(255,255,255,0.1);
+        background: #171715; border-bottom: 1px solid rgba(255,255,255,0.1);
         padding: 12px 18px;
       }
       .spec-strip-inner {
-        max-width: 1240px; margin: 0 auto;
-        display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 16px; align-items: center;
+        max-width: 1260px; margin: 0 auto;
+        display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 16px; align-items: center;
       }
       .spec-block small {
         display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
         text-transform: uppercase; letter-spacing: 0.1em; color: #a39b8e; margin-bottom: 3px;
       }
-      .spec-block strong { font-size: 13px; font-weight: 600; color: #fff; display: block; }
+      .spec-block strong { font-size: 13px; font-weight: 700; color: #fff; display: block; }
       .spec-block p { margin: 2px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.72); line-height: 1.4; }
-      .sw-mini-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
-      .sw-mini { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); }
+      .sw-mini-row { display: flex; gap: 6px; align-items: center; margin-top: 5px; }
+      .sw-mini { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); }
 
-      /* Contenedor de vista previa (Desktop / Mobile) */
       .stage-shell {
         padding: 20px; display: flex; justify-content: center;
         min-height: calc(100vh - 130px);
-        background: radial-gradient(circle at 50% 0%, #23221f, #111110 60%);
+        background: radial-gradient(circle at 50% 0%, #22211e, #0d0d0c 60%);
       }
       .preview-frame {
         width: 100%; max-width: 1260px;
         border-radius: 14px; overflow: hidden;
-        box-shadow: 0 30px 90px rgba(0,0,0,0.55);
-        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.14);
         transition: max-width 0.3s cubic-bezier(0.22,1,0.36,1);
       }
-      .preview-frame.mobile { max-width: 410px; border-radius: 28px; border-width: 6px; border-color: #2a2926; }
+      .preview-frame.mobile { max-width: 410px; border-radius: 28px; border-width: 6px; border-color: #2b2a27; }
 
       /* =========================================================
-         SISTEMA TEMÁTICO DE LAS 5 PROPUESTAS (TOKENS)
+         UTILIDADES COMUNES PARA LAS 5 ARQUITECTURAS
          ========================================================= */
-      .site {
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--font-body);
-        line-height: 1.5;
-        transition: background 0.25s ease, color 0.25s ease;
-      }
-
-      /* 1. TALLER DE ESTAMPADO (Steel & Print Orange) */
-      .site[data-theme="taller"] {
-        --bg: #eeeeeb; --bg-alt: #e1e1dd; --surface: #f7f7f5;
-        --ink: #1c1d1f; --ink-soft: #43464b; --muted: #66696e;
-        --accent: #c2501b; --accent-ink: #ffffff;
-        --line: rgba(28, 29, 31, 0.14);
-        --dark-bg: #1c1d1f; --dark-ink: #eeeeeb;
-        --font-head: 'Instrument Sans', sans-serif;
-        --font-body: 'Instrument Sans', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --r-card: 4px; --r-btn: 4px; --r-photo: 2px;
-        --head-weight: 700; --head-transform: none; --head-tracking: -0.03em;
-      }
-
-      /* 2. STREETWEAR DROP & INK (Signal Red & White) */
-      .site[data-theme="street"] {
-        --bg: #ffffff; --bg-alt: #f2f2f2; --surface: #ffffff;
-        --ink: #0a0a0a; --ink-soft: #333333; --muted: #6b6b6b;
-        --accent: #d92b21; --accent-ink: #ffffff;
-        --line: rgba(10, 10, 10, 0.14);
-        --dark-bg: #0a0a0a; --dark-ink: #ffffff;
-        --font-head: 'Anton', sans-serif;
-        --font-body: 'Inter', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --r-card: 0px; --r-btn: 0px; --r-photo: 0px;
-        --head-weight: 400; --head-transform: uppercase; --head-tracking: 0.02em;
-      }
-
-      /* 3. ATELIER TEXTIL EDITORIAL (Flour & Terracotta) */
-      .site[data-theme="atelier"] {
-        --bg: #f6f1e7; --bg-alt: #ebe3d4; --surface: #fcfaf5;
-        --ink: #2b241e; --ink-soft: #4f443a; --muted: #786b5e;
-        --accent: #a3472b; --accent-ink: #ffffff;
-        --line: rgba(43, 36, 30, 0.14);
-        --dark-bg: #2b241e; --dark-ink: #f6f1e7;
-        --font-head: 'Playfair Display', Georgia, serif;
-        --font-body: 'Inter', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --r-card: 10px; --r-btn: 999px; --r-photo: 6px;
-        --head-weight: 700; --head-transform: none; --head-tracking: -0.02em;
-      }
-
-      /* 4. NEWSPRINT & BRASS STUDIO */
-      .site[data-theme="newsprint"] {
-        --bg: #e8e8e3; --bg-alt: #dcdcd6; --surface: #f2f2ee;
-        --ink: #181715; --ink-soft: #3d3c37; --muted: #63625c;
-        --accent: #bfb21a; --accent-ink: #181715;
-        --line: rgba(24, 23, 21, 0.18);
-        --dark-bg: #181715; --dark-ink: #e8e8e3;
-        --font-head: 'Bebas Neue', sans-serif;
-        --font-body: 'Inter', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --r-card: 2px; --r-btn: 2px; --r-photo: 0px;
-        --head-weight: 400; --head-transform: uppercase; --head-tracking: 0.03em;
-      }
-
-      /* 5. DARKROOM 3D PRINT LAB */
-      .site[data-theme="darklab"] {
-        --bg: #0e0e0d; --bg-alt: #161614; --surface: #1b1b18;
-        --ink: #f5f1ea; --ink-soft: #c9c3b8; --muted: #8c867c;
-        --accent: #a3e635; --accent-ink: #0e0e0d;
-        --line: rgba(245, 241, 234, 0.13);
-        --dark-bg: #080807; --dark-ink: #f5f1ea;
-        --font-head: 'Space Grotesk', sans-serif;
-        --font-body: 'Inter', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --r-card: 12px; --r-btn: 10px; --r-photo: 10px;
-        --head-weight: 700; --head-transform: none; --head-tracking: -0.03em;
-      }
-
-      /* =========================================================
-         COMPONENTES DEL SITIO PREVISUALIZADO
-         ========================================================= */
+      .opt-view { display: none; }
+      .opt-view.active { display: block; }
       .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-
-      /* Navbar */
-      .s-nav {
-        height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        border-bottom: 1px solid var(--line); padding: 0 28px;
-        background: var(--bg);
-      }
-      .s-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.08em; font-size: 16px; }
-      .s-brand img { width: 32px; height: auto; }
-      .site[data-theme="darklab"] .s-brand img { filter: invert(1); }
-      .s-links { display: flex; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
-      .s-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-        padding: 10px 18px; border-radius: var(--r-btn); font-size: 13.5px; font-weight: 700;
-        border: 1px solid transparent; text-decoration: none; transition: transform 0.14s ease, opacity 0.15s;
-      }
-      .s-btn:hover { transform: translateY(-1px); }
-      .s-btn:active { transform: scale(0.98); }
-      .s-btn.primary { background: var(--accent); color: var(--accent-ink); }
-      .s-btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-      .s-btn.secondary:hover { border-color: var(--ink); }
-
-      /* Hero con énfasis en estampado */
-      .s-hero { padding: 52px 0 58px; position: relative; }
-      .s-hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
-      .s-kicker {
-        font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-        text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent);
-        margin: 0 0 12px; display: flex; align-items: center; gap: 8px;
-      }
-      .s-hero h1 {
-        margin: 0 0 16px; font-family: var(--font-head); font-weight: var(--head-weight);
-        text-transform: var(--head-transform); letter-spacing: var(--head-tracking);
-        font-size: clamp(38px, 4.8vw, 62px); line-height: 0.98; color: var(--ink);
-      }
-      .s-hero p.lead { margin: 0 0 24px; font-size: 15.5px; color: var(--ink-soft); max-width: 44ch; }
-      .s-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-      .s-hero-facts {
-        margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line);
-        display: flex; flex-wrap: wrap; gap: 18px;
-        font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
-      }
-      .s-hero-facts strong { color: var(--ink); }
-
-      /* Visual del Hero: Foto + Simulador interactivo de área de estampado */
-      .print-stage {
-        position: relative; background: var(--bg-alt); border: 1px solid var(--line);
-        border-radius: var(--r-card); overflow: hidden; padding: 16px;
-      }
-      .print-photo-box {
-        position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-        border-radius: var(--r-photo); background: var(--surface);
-      }
-      .print-photo-box img { width: 100%; height: 100%; object-fit: cover; }
-
-      /* Guía visual del área de estampado sobre la prenda */
-      .print-zone-box {
-        position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-        border: 2px dashed var(--accent);
-        background: color-mix(in srgb, var(--accent) 16%, transparent);
-        display: grid; place-items: center; text-align: center;
-        transition: width 0.25s cubic-bezier(0.22,1,0.36,1), height 0.25s cubic-bezier(0.22,1,0.36,1), top 0.25s, left 0.25s;
-        pointer-events: none;
-      }
-      .print-zone-label {
-        font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-        background: var(--accent); color: var(--accent-ink); padding: 3px 7px; border-radius: 3px;
-        white-space: nowrap;
-      }
-      .print-controls {
-        margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      }
-      .zone-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-      .zone-pill {
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
-        padding: 6px 10px; border-radius: var(--r-btn); font-size: 11.5px; font-weight: 700;
-        font-family: var(--font-mono); transition: all 0.14s;
-      }
-      .zone-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-      .zone-price-live {
-        font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--ink);
-      }
-      .zone-price-live span { color: var(--accent); }
-
-      /* Marcas de registro serigráficas (visibles en Taller y Newsprint) */
-      .reg-mark { display: none; font-family: var(--font-mono); font-size: 11px; color: var(--muted); position: absolute; }
-      .site[data-theme="taller"] .reg-mark,
-      .site[data-theme="newsprint"] .reg-mark { display: block; }
-      .reg-mark.tl { top: 8px; left: 10px; }
-      .reg-mark.tr { top: 8px; right: 10px; }
-
-      /* Sección Catálogo con énfasis en tela + estampado */
-      .s-sec { padding: 56px 0; }
-      .s-sec.alt { background: var(--bg-alt); }
-      .s-sec.dark { background: var(--dark-bg); color: var(--dark-ink); }
-      .s-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
-      .s-sec-head h2 {
-        margin: 0; font-family: var(--font-head); font-weight: var(--head-weight);
-        text-transform: var(--head-transform); letter-spacing: var(--head-tracking);
-        font-size: clamp(28px, 3.6vw, 44px); line-height: 1;
-      }
-      .s-sec-head p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 48ch; }
-      .s-sec.dark p { color: rgba(255,255,255,0.72); }
-
-      .s-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      .s-card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
-        overflow: hidden; display: flex; flex-direction: column;
-        transition: transform 0.16s ease, border-color 0.16s ease;
-      }
-      .s-card:hover { transform: translateY(-2px); border-color: var(--ink); }
-      .s-card-img { aspect-ratio: 5 / 3; overflow: hidden; background: var(--bg-alt); position: relative; }
-      .s-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-      .s-card:hover .s-card-img img { transform: scale(1.03); }
-      .s-tag {
-        position: absolute; top: 10px; left: 10px;
-        font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase;
-        padding: 4px 8px; border-radius: 2px; background: var(--ink); color: var(--bg);
-      }
-      .s-card-body { padding: 16px; display: grid; gap: 8px; }
-      .s-card-body h3 {
-        margin: 0; font-family: var(--font-head); font-weight: var(--head-weight);
-        text-transform: var(--head-transform); font-size: 21px; line-height: 1.05;
-      }
-      .s-card-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-      .s-card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
-      .s-price { font-size: 18px; font-weight: 800; }
-
-      /* Banda de técnicas / tarifas de estampado */
-      .print-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-      .print-tile {
-        padding: 18px; border-radius: var(--r-card);
-        border: 1px solid rgba(255,255,255,0.16);
-        background: rgba(255,255,255,0.04);
-      }
-      .print-tile small {
-        font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
-        letter-spacing: 0.08em; opacity: 0.72; display: block; margin-bottom: 6px;
-      }
-      .print-tile strong { font-size: 22px; font-weight: 800; display: block; margin-bottom: 4px; color: var(--accent); }
-      .print-tile span { font-size: 12.5px; opacity: 0.82; display: block; }
-
-      /* Cierre compacto */
-      .s-foot {
-        padding: 28px 0; border-top: 1px solid var(--line);
-        display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        font-size: 12.5px; color: var(--muted);
-      }
-
-      /* Modo móvil dentro del simulador */
-      .preview-frame.mobile .s-links { display: none; }
-      .preview-frame.mobile .s-hero-grid,
-      .preview-frame.mobile .s-grid-3,
-      .preview-frame.mobile .print-grid { grid-template-columns: 1fr; }
-      .preview-frame.mobile .s-nav { padding: 0 16px; }
       .preview-frame.mobile .wrap { width: calc(100% - 28px); }
+      .preview-frame.mobile .hide-m { display: none !important; }
+      .preview-frame.mobile .stack-m { grid-template-columns: 1fr !important; }
+
+      /* =========================================================
+         1. BAUHAUS PRINT PRESS (UI/UX Pro Max Bauhaus + Stone/Blueprint)
+         ========================================================= */
+      .v-bauhaus {
+        background: #dfdedb; color: #121212; font-family: 'Outfit', sans-serif;
+      }
+      .v-bauhaus .bh-nav {
+        display: flex; align-items: center; justify-content: space-between; padding: 14px 28px;
+        background: #ffffff; border-bottom: 2px solid #121212;
+      }
+      .v-bauhaus .bh-logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: -0.03em; text-transform: uppercase; }
+      .v-bauhaus .bh-logo img { width: 30px; }
+      .v-bauhaus .bh-shapes { display: flex; gap: 6px; align-items: center; }
+      .v-bauhaus .bh-shapes i { display: inline-block; width: 12px; height: 12px; border: 2px solid #121212; }
+      .v-bauhaus .bh-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
+        border: 2px solid #121212; border-radius: 999px; font-weight: 900; font-size: 13px;
+        text-transform: uppercase; letter-spacing: 0.04em; background: #f0c020; color: #121212;
+        box-shadow: 4px 4px 0 #121212; transition: transform 0.05s, box-shadow 0.05s; text-decoration: none;
+      }
+      .v-bauhaus .bh-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #121212; }
+      .v-bauhaus .bh-btn.blue { background: #1040c0; color: #ffffff; }
+      .v-bauhaus .bh-btn.white { background: #ffffff; color: #121212; }
+      .v-bauhaus .bh-hero {
+        padding: 46px 0 54px;
+        background-image: radial-gradient(rgba(18,18,18,0.16) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+      .v-bauhaus .bh-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+      .v-bauhaus .bh-poster {
+        background: #ffffff; border: 2px solid #121212; box-shadow: 6px 6px 0 #121212;
+        padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      }
+      .v-bauhaus .bh-tag {
+        display: inline-block; padding: 5px 10px; background: #d02020; color: #fff;
+        font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase;
+        border: 2px solid #121212; align-self: flex-start;
+      }
+      .v-bauhaus h1 {
+        margin: 0; font-size: clamp(38px, 5.2vw, 62px); font-weight: 900; line-height: 0.94;
+        letter-spacing: -0.04em; text-transform: uppercase;
+      }
+      .v-bauhaus .bh-lead { margin: 0; font-size: 15.5px; font-weight: 500; color: #2b2b2b; max-width: 44ch; }
+      .v-bauhaus .bh-visual {
+        background: #1040c0; border: 2px solid #121212; box-shadow: 6px 6px 0 #121212;
+        padding: 18px; display: grid; gap: 14px; color: #fff;
+      }
+      .v-bauhaus .bh-photo { border: 2px solid #121212; overflow: hidden; background: #fff; aspect-ratio: 4/3; position: relative; }
+      .v-bauhaus .bh-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .v-bauhaus .bh-zone {
+        position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
+        border: 2.5px dashed #f0c020; background: rgba(240, 192, 32, 0.24);
+        display: grid; place-items: center; transition: all 0.2s;
+      }
+      .v-bauhaus .bh-zone span {
+        background: #121212; color: #f0c020; font-family: 'JetBrains Mono', monospace;
+        font-size: 10.5px; font-weight: 700; padding: 3px 6px;
+      }
+      .v-bauhaus .bh-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .v-bauhaus .bh-pill {
+        border: 2px solid #121212; background: #fff; color: #121212; padding: 7px 4px;
+        font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      }
+      .v-bauhaus .bh-pill.active { background: #f0c020; }
+      .v-bauhaus .bh-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 44px 0; }
+      .v-bauhaus .bh-card {
+        background: #fff; border: 2px solid #121212; box-shadow: 5px 5px 0 #121212; overflow: hidden;
+      }
+      .v-bauhaus .bh-card img { width: 100%; aspect-ratio: 5/3; object-fit: cover; border-bottom: 2px solid #121212; }
+      .v-bauhaus .bh-card-b { padding: 16px; display: grid; gap: 6px; }
+      .v-bauhaus .bh-card-b h3 { margin: 0; font-size: 20px; font-weight: 900; text-transform: uppercase; }
+      .v-bauhaus .bh-card-b .p { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; color: #1040c0; }
+
+      /* =========================================================
+         2. BOTANICAL COTTON & INK (taste-skill: Sand & Moss + Fraunces)
+         ========================================================= */
+      .v-moss {
+        background: #ddd6c6; color: #2a2a26; font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .v-moss .ms-nav {
+        display: flex; align-items: center; justify-content: space-between; padding: 18px 32px;
+        border-bottom: 1px solid rgba(42,42,38,0.14);
+      }
+      .v-moss .ms-brand { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; }
+      .v-moss .ms-brand img { width: 30px; }
+      .v-moss .ms-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
+        background: #4f6238; color: #ffffff; font-weight: 600; font-size: 13.5px; border: 1px solid #4f6238;
+        text-decoration: none; transition: transform 0.15s, background 0.15s;
+      }
+      .v-moss .ms-btn:hover { background: #3f4f2c; transform: translateY(-1px); }
+      .v-moss .ms-btn.ghost { background: transparent; color: #2a2a26; border-color: rgba(42,42,38,0.3); }
+      .v-moss .ms-hero { padding: 54px 0 44px; text-align: center; }
+      .v-moss .ms-eyebrow {
+        font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: #4f6238; margin-bottom: 14px;
+      }
+      .v-moss h1 {
+        margin: 0 auto 16px; max-width: 18ch; font-family: 'Fraunces', serif;
+        font-size: clamp(38px, 5.4vw, 66px); font-weight: 500; line-height: 1.02; letter-spacing: -0.025em;
+      }
+      .v-moss h1 em { font-style: italic; color: #4f6238; }
+      .v-moss .ms-lead { margin: 0 auto 26px; max-width: 50ch; font-size: 15.5px; color: #4a4a42; }
+      .v-moss .ms-ctas { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+      .v-moss .ms-banner {
+        border-radius: 14px; overflow: hidden; aspect-ratio: 21 / 9; background: #d2cab8;
+        border: 1px solid rgba(42,42,38,0.12);
+      }
+      .v-moss .ms-banner img { width: 100%; height: 100%; object-fit: cover; }
+      .v-moss .ms-editorial {
+        background: #d2cab8; padding: 52px 0;
+      }
+      .v-moss .ms-2col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+      .v-moss .ms-list { display: grid; gap: 0; border-top: 1px solid rgba(42,42,38,0.18); }
+      .v-moss .ms-row {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+        padding: 16px 0; border-bottom: 1px solid rgba(42,42,38,0.18);
+      }
+      .v-moss .ms-row strong { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+      .v-moss .ms-row span { font-size: 13px; color: #54544a; }
+      .v-moss .ms-row b { font-family: 'JetBrains Mono', monospace; color: #4f6238; font-size: 15px; }
+
+      /* =========================================================
+         3. LUXURY NOIR & GOLD FOIL (taste-skill: Warm Black & Gold + Playfair)
+         ========================================================= */
+      .v-noir {
+        background: #0c0a08; color: #ffffff; font-family: 'Inter', sans-serif;
+      }
+      .v-noir .nr-nav {
+        display: flex; align-items: center; justify-content: space-between; padding: 20px 32px;
+        border-bottom: 1px solid rgba(201, 164, 90, 0.22);
+      }
+      .v-noir .nr-brand { display: flex; align-items: center; gap: 12px; letter-spacing: 0.22em; font-size: 14px; font-weight: 700; }
+      .v-noir .nr-brand img { width: 28px; filter: invert(1); }
+      .v-noir .nr-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
+        background: #c9a45a; color: #0c0a08; font-weight: 700; font-size: 12.5px;
+        letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #c9a45a;
+        text-decoration: none; transition: opacity 0.15s, transform 0.15s;
+      }
+      .v-noir .nr-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+      .v-noir .nr-btn.outline { background: transparent; color: #c9a45a; }
+      .v-noir .nr-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+      .v-noir .nr-photo { position: relative; overflow: hidden; background: #181512; }
+      .v-noir .nr-photo img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) brightness(0.92); }
+      .v-noir .nr-copy {
+        padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+        background: #12100d; border-left: 1px solid rgba(201, 164, 90, 0.18);
+      }
+      .v-noir .nr-kicker {
+        font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em;
+        color: #c9a45a; text-transform: uppercase;
+      }
+      .v-noir h1 {
+        margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(36px, 4.6vw, 58px);
+        font-weight: 700; line-height: 1.02; letter-spacing: -0.015em;
+      }
+      .v-noir h1 em { font-style: italic; font-weight: 400; color: #c9a45a; }
+      .v-noir .nr-lead { margin: 0; font-size: 15px; color: rgba(255,255,255,0.74); max-width: 40ch; line-height: 1.65; }
+      .v-noir .nr-strip {
+        padding: 46px 0; background: #0c0a08; border-top: 1px solid rgba(201,164,90,0.16);
+      }
+      .v-noir .nr-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .v-noir .nr-item {
+        background: #181512; border: 1px solid rgba(201,164,90,0.18); padding: 22px; display: grid; gap: 8px;
+      }
+      .v-noir .nr-item small { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #c9a45a; letter-spacing: 0.14em; text-transform: uppercase; }
+      .v-noir .nr-item h3 { margin: 0; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; }
+      .v-noir .nr-item p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.68); }
+
+      /* =========================================================
+         4. SWISS BLUEPRINT + COTIZADOR EN VIVO (Sheet & Biro)
+         ========================================================= */
+      .v-swiss {
+        background: #ffffff; color: #111111; font-family: 'Inter', sans-serif;
+      }
+      .v-swiss .sw-nav {
+        display: flex; align-items: center; justify-content: space-between; padding: 16px 28px;
+        border-bottom: 1px solid #e5e5e5;
+      }
+      .v-swiss .sw-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; }
+      .v-swiss .sw-brand img { width: 28px; }
+      .v-swiss .sw-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 6px;
+        background: #1a4be0; color: #ffffff; font-weight: 600; font-size: 13.5px; border: 0; text-decoration: none;
+      }
+      .v-swiss .sw-btn.alt { background: #f4f4f4; color: #111111; border: 1px solid #d4d4d4; }
+      .v-swiss .sw-hero { padding: 48px 0; }
+      .v-swiss .sw-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
+      .v-swiss .sw-code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1a4be0; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 10px; }
+      .v-swiss h1 { margin: 0 0 14px; font-size: clamp(34px, 4.4vw, 52px); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; }
+      .v-swiss .sw-lead { margin: 0 0 22px; font-size: 15.5px; color: #525252; max-width: 44ch; }
+      .v-swiss .sw-calc {
+        background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 10px; padding: 22px; display: grid; gap: 14px;
+      }
+      .v-swiss .sw-calc-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dcdcdc; padding-bottom: 10px; }
+      .v-swiss .sw-calc-head strong { font-size: 14px; }
+      .v-swiss .sw-calc-head span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1a4be0; font-weight: 700; }
+      .v-swiss .sw-field { display: grid; gap: 5px; }
+      .v-swiss .sw-field label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #525252; font-weight: 700; }
+      .v-swiss .sw-field select, .v-swiss .sw-field input {
+        padding: 10px 12px; border-radius: 6px; border: 1px solid #cccccc; background: #ffffff; color: #111111; font-weight: 600; font-size: 13.5px;
+      }
+      .v-swiss .sw-total-box {
+        background: #111111; color: #ffffff; border-radius: 8px; padding: 16px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .v-swiss .sw-total-box small { display: block; font-size: 11.5px; color: rgba(255,255,255,0.7); }
+      .v-swiss .sw-total-box strong { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+      .v-swiss .sw-disc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #86efac; }
+      .v-swiss .sw-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+      .v-swiss .sw-thumbs img { border-radius: 6px; aspect-ratio: 5/3; object-fit: cover; border: 1px solid #e5e5e5; }
+
+      /* =========================================================
+         5. INDUSTRIAL SAFETY & BENTO LAB (Graphite & Safety Orange)
+         ========================================================= */
+      .v-bento {
+        background: #18191b; color: #eff0f1; font-family: 'Space Grotesk', sans-serif;
+      }
+      .v-bento .bn-nav {
+        display: flex; align-items: center; justify-content: space-between; padding: 16px 28px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .v-bento .bn-brand { display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px; }
+      .v-bento .bn-brand img { width: 28px; filter: invert(1); }
+      .v-bento .bn-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px;
+        background: #ff4a1f; color: #ffffff; font-weight: 700; font-size: 13.5px; border: 0; text-decoration: none;
+      }
+      .v-bento .bn-wrap { padding: 28px 0 48px; }
+      .v-bento .bento-grid {
+        display: grid; grid-template-columns: 1.25fr 1fr 0.75fr; grid-template-rows: auto auto; gap: 14px;
+      }
+      .v-bento .b-cell {
+        background: #222427; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px;
+      }
+      .v-bento .b-hero { grid-column: 1 / 2; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+      .v-bento .b-hero h1 {
+        margin: 0; font-family: 'Syne', sans-serif; font-size: clamp(32px, 3.8vw, 48px);
+        line-height: 0.98; letter-spacing: -0.03em;
+      }
+      .v-bento .b-hero p { margin: 0; color: rgba(239,240,241,0.75); font-size: 15px; }
+      .v-bento .b-photo { grid-column: 2 / 4; padding: 0; overflow: hidden; position: relative; min-height: 250px; }
+      .v-bento .b-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .v-bento .b-photo-badge {
+        position: absolute; bottom: 14px; left: 14px; background: rgba(24,25,27,0.88);
+        border: 1px solid rgba(255,255,255,0.16); padding: 8px 12px; border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+      }
+      .v-bento .b-stat strong { display: block; font-size: 32px; color: #ff4a1f; line-height: 1; margin-bottom: 6px; }
+      .v-bento .b-stat span { font-size: 13px; color: rgba(239,240,241,0.75); }
+      .v-bento .b-accent { background: #ff4a1f; color: #18191b; display: flex; flex-direction: column; justify-content: space-between; }
+      .v-bento .b-accent strong { font-size: 30px; line-height: 1; display: block; margin-bottom: 4px; }
+      .v-bento .b-accent span { font-size: 13px; font-weight: 600; }
 
       @media (max-width: 920px) {
         .spec-strip-inner { grid-template-columns: 1fr 1fr; }
-        .s-hero-grid, .s-grid-3, .print-grid { grid-template-columns: 1fr; }
-        .s-links { display: none; }
+        .v-bauhaus .bh-grid, .v-bauhaus .bh-cards,
+        .v-moss .ms-2col,
+        .v-noir .nr-hero, .v-noir .nr-3,
+        .v-swiss .sw-grid,
+        .v-bento .bento-grid { grid-template-columns: 1fr; }
+        .v-bento .b-hero, .v-bento .b-photo { grid-column: auto; grid-row: auto; }
       }
     </style>
   </head>
@@ -337,25 +363,25 @@
     <!-- BARRA DEL EXPLORADOR -->
     <header class="explorer-bar">
       <div class="ex-brand">
-        <span class="ex-badge">DE CERO · Diseño</span>
-        <span class="ex-title">5 Propuestas con énfasis en Estampados</span>
+        <span class="ex-badge">Ronda 2 · 5 Nuevas</span>
+        <span class="ex-title">Taste-Skill + UI/UX Pro Max · DE CERO</span>
       </div>
 
-      <nav class="ex-tabs" role="tablist" aria-label="Elegir propuesta de diseño">
-        <button type="button" class="ex-tab active" data-pick="taller">
-          <span class="ex-dot" style="background:#c2501b"></span>1. Taller Serigráfico
+      <nav class="ex-tabs" role="tablist" aria-label="Elegir nueva propuesta">
+        <button type="button" class="ex-tab active" data-pick="bauhaus">
+          <span class="ex-dot" style="background:#1040c0"></span>1. Bauhaus Print Press
         </button>
-        <button type="button" class="ex-tab" data-pick="street">
-          <span class="ex-dot" style="background:#d92b21"></span>2. Streetwear Drop
+        <button type="button" class="ex-tab" data-pick="moss">
+          <span class="ex-dot" style="background:#4f6238"></span>2. Botanical Cotton
         </button>
-        <button type="button" class="ex-tab" data-pick="atelier">
-          <span class="ex-dot" style="background:#a3472b"></span>3. Atelier Editorial
+        <button type="button" class="ex-tab" data-pick="noir">
+          <span class="ex-dot" style="background:#c9a45a"></span>3. Luxury Noir & Gold
         </button>
-        <button type="button" class="ex-tab" data-pick="newsprint">
-          <span class="ex-dot" style="background:#bfb21a"></span>4. Newsprint & Brass
+        <button type="button" class="ex-tab" data-pick="swiss">
+          <span class="ex-dot" style="background:#1a4be0"></span>4. Swiss Cotizador
         </button>
-        <button type="button" class="ex-tab" data-pick="darklab">
-          <span class="ex-dot" style="background:#a3e635"></span>5. Darkroom 3D Lab
+        <button type="button" class="ex-tab" data-pick="bento">
+          <span class="ex-dot" style="background:#ff4a1f"></span>5. Industrial Bento
         </button>
       </nav>
 
@@ -365,296 +391,400 @@
       </div>
     </header>
 
-    <!-- FICHA TÉCNICA DE LA PROPUESTA ACTIVA -->
+    <!-- FICHA TÉCNICA -->
     <section class="spec-strip" aria-live="polite">
       <div class="spec-strip-inner">
         <div class="spec-block">
           <small>Propuesta seleccionada</small>
-          <strong id="spec-name">1. Taller Serigráfico — Steel & Print Orange</strong>
-          <p id="spec-desc">Combina taste-skill (paleta workshop) con grilla técnica de estampado: marcas de registro, medidas exactas en cm² y claridad inmediata de precios.</p>
+          <strong id="spec-name">1. Bauhaus Print Press</strong>
+          <p id="spec-desc"></p>
         </div>
         <div class="spec-block">
-          <small>Paleta y contraste</small>
-          <strong id="spec-palette-name">#EEEEB · #1C1D1F · #C2501B</strong>
+          <small>Paleta (taste-skill)</small>
+          <strong id="spec-palette"></strong>
           <div class="sw-mini-row" id="spec-swatches"></div>
         </div>
         <div class="spec-block">
-          <small>Tipografía</small>
-          <strong id="spec-typo">Instrument Sans + JetBrains Mono</strong>
-          <p id="spec-skills">taste-skill (workshop) + UI/UX Pro Max</p>
+          <small>Tipografía + Estilo</small>
+          <strong id="spec-typo"></strong>
+          <p id="spec-skills"></p>
         </div>
         <div class="spec-block">
-          <small>Mejor para</small>
-          <strong id="spec-best">Taller de estampados, marcas y lotes</strong>
-          <p>Pulsa las áreas (7×7, 15×15, Carta) en el Hero para probar el simulador.</p>
+          <small>Arquitectura</small>
+          <strong id="spec-arch"></strong>
+          <p id="spec-best"></p>
         </div>
       </div>
     </section>
 
-    <!-- LIENZO DE VISTA PREVIA -->
+    <!-- LIENZO -->
     <main class="stage-shell">
       <div class="preview-frame" id="preview-frame">
-        <div class="site" id="site" data-theme="taller">
-          <!-- NAVBAR -->
-          <div class="s-nav">
-            <div class="s-brand">
-              <img src="/images/logo-decero-mark.png" alt="Logo DE CERO" />
+
+        <!-- =======================================================
+             OPCIÓN 1: BAUHAUS PRINT PRESS
+             ======================================================= -->
+        <div class="opt-view v-bauhaus active" id="view-bauhaus">
+          <div class="bh-nav">
+            <div class="bh-logo">
+              <img src="/images/logo-decero-mark.png" alt="DE CERO" />
               <span>DE CERO</span>
+              <span class="bh-shapes hide-m">
+                <i style="background:#d02020;border-radius:50%"></i>
+                <i style="background:#1040c0"></i>
+                <i style="background:#f0c020"></i>
+              </span>
             </div>
-            <div class="s-links">
-              <span>Estampados</span>
-              <span>Catálogo</span>
-              <span>Tarifas cm²</span>
-              <span>Tienda Armenia</span>
-            </div>
-            <a class="s-btn primary" href="#simulador" onclick="return false;">Diseñar prenda 3D →</a>
+            <a class="bh-btn" href="#" onclick="return false;">Diseñar prenda 3D →</a>
           </div>
 
-          <!-- HERO -->
-          <section class="s-hero">
-            <div class="wrap s-hero-grid">
-              <div>
-                <p class="s-kicker" id="hero-kicker">TALLER DE ESTAMPADO · ARMENIA, QUINDÍO</p>
-                <h1 id="hero-h1">Estampado DTF y camisetas personalizadas en Armenia</h1>
-                <p class="lead" id="hero-lead">
-                  Sube tu logo o ilustración, elige el área exacta de estampado desde $4.500 y pruébalo en 3D sobre 10 referencias de prenda desde $16.100.
+          <section class="bh-hero">
+            <div class="wrap bh-grid stack-m">
+              <div class="bh-poster">
+                <span class="bh-tag">SERIGRAFÍA & DTF · ARMENIA</span>
+                <h1>ESTAMPA TU IDEA SIN LÍMITES</h1>
+                <p class="bh-lead">
+                  10 prendas base desde $16.100 y estampado desde $4.500. Sube tu arte, mide el área exacta en 3D y cotiza al instante.
                 </p>
-                <div class="s-ctas">
-                  <a class="s-btn primary" href="#simulador" onclick="return false;">Diseñar prenda 3D</a>
-                  <a class="s-btn secondary" href="#tarifas" onclick="return false;">Ver tarifas de estampado</a>
-                </div>
-                <div class="s-hero-facts">
-                  <span><strong>10</strong> referencias</span>
-                  <span><strong>4</strong> áreas de estampado</span>
-                  <span><strong>12% OFF</strong> desde 6 uds.</span>
-                  <span><strong>Cra 15 #20a16</strong></span>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a class="bh-btn blue" href="#" onclick="return false;">Abrir editor 3D</a>
+                  <a class="bh-btn white" href="#" onclick="return false;">WhatsApp</a>
                 </div>
               </div>
 
-              <!-- SIMULADOR INTERACTIVO DE ÁREA DE ESTAMPADO -->
-              <div class="print-stage" id="simulador">
-                <span class="reg-mark tl">+ REG 01</span>
-                <span class="reg-mark tr">300 DPI +</span>
-                <div class="print-photo-box">
-                  <img
-                    src="/images/qatar-oversize.png"
-                    alt="Prenda DE CERO lista para estampar"
-                  />
-                  <div class="print-zone-box" id="zone-box" style="width: 38%; height: 48%; top: 48%; left: 50%;">
-                    <span class="print-zone-label" id="zone-label">CARTA · $10.000</span>
+              <div class="bh-visual">
+                <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;">
+                  <span>PRUEBA DE ÁREA</span>
+                  <span id="bh-live-price">CARTA · $10.000</span>
+                </div>
+                <div class="bh-photo">
+                  <img src="/images/qatar-oversize.png" alt="Camiseta Qatar Oversize" />
+                  <div class="bh-zone" id="bh-zone" style="width:38%;height:48%;top:48%;left:50%;">
+                    <span id="bh-zone-lbl">CARTA</span>
                   </div>
                 </div>
-                <div class="print-controls">
-                  <div class="zone-pills" id="zone-pills">
-                    <button type="button" class="zone-pill" data-zone="pequeno">7×7 cm</button>
-                    <button type="button" class="zone-pill" data-zone="mediano">15×15 cm</button>
-                    <button type="button" class="zone-pill active" data-zone="grande">Carta</button>
-                    <button type="button" class="zone-pill" data-zone="especial">Especial cm²</button>
-                  </div>
-                  <div class="zone-price-live" id="zone-price-live">Estampado: <span>$ 10.000</span></div>
+                <div class="bh-pills">
+                  <button type="button" class="bh-pill" data-bhz="pequeno">7×7</button>
+                  <button type="button" class="bh-pill" data-bhz="mediano">15×15</button>
+                  <button type="button" class="bh-pill active" data-bhz="grande">CARTA</button>
+                  <button type="button" class="bh-pill" data-bhz="especial">CM²</button>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- TARIFAS Y ÁREAS DE ESTAMPADO (PROTAGONISMO) -->
-          <section class="s-sec dark" id="tarifas">
-            <div class="wrap">
-              <div class="s-sec-head">
-                <div>
-                  <h2>Áreas y tarifas de estampado</h2>
-                  <p>Frente, espalda o mangas. El configurador 3D mide tu arte en cm y calcula el valor automáticamente.</p>
-                </div>
-                <span style="font-family:var(--font-mono);font-size:12px;opacity:.8;">12% OFF AUTOMÁTICO DESDE 6 UNIDADES</span>
-              </div>
-              <div class="print-grid">
-                <div class="print-tile">
-                  <small>Pequeño · 7×7 cm</small>
-                  <strong>$ 4.500</strong>
-                  <span>Escudos en pecho izquierdo, logos minimalistas o mangas.</span>
-                </div>
-                <div class="print-tile">
-                  <small>Mediano · 15×15 cm</small>
-                  <strong>$ 8.000</strong>
-                  <span>Gráficos centrales equilibrados en frente o espalda.</span>
-                </div>
-                <div class="print-tile">
-                  <small>Grande · Formato Carta</small>
-                  <strong>$ 10.000</strong>
-                  <span>Estampado protagonista vertical u horizontal de alta cobertura.</span>
-                </div>
-                <div class="print-tile">
-                  <small>Especial · Sin límite</small>
-                  <strong>$ 200 / cm²</strong>
-                  <span>Diseños oversize o a medida cobrados por centímetro cuadrado.</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- PRENDAS DESTACADAS -->
-          <section class="s-sec alt">
-            <div class="wrap">
-              <div class="s-sec-head">
-                <div>
-                  <h2>Prendas listas para estampar</h2>
-                  <p>Telas seleccionadas por su gramaje y fijación de tinta en líneas Básica, Media y Premium.</p>
-                </div>
-              </div>
-              <div class="s-grid-3">
-                <article class="s-card">
-                  <div class="s-card-img">
-                    <img src="/images/algodon-licrado.png" alt="Algodón Licrado" />
-                    <span class="s-tag">Básica · 185 g/m²</span>
-                  </div>
-                  <div class="s-card-body">
-                    <h3>Algodón Licrado</h3>
-                    <div class="s-card-meta">S · M · L · XL · 6 colores en stock</div>
-                    <div class="s-card-foot">
-                      <span class="s-price">$ 19.990</span>
-                      <a class="s-btn secondary" style="padding:6px 11px;font-size:12px;" href="#" onclick="return false;">Estampar →</a>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="s-card">
-                  <div class="s-card-img">
-                    <img src="/images/tela-pesada-220.png" alt="Tela Pesada 220" />
-                    <span class="s-tag">Media · 220 g/m²</span>
-                  </div>
-                  <div class="s-card-body">
-                    <h3>Tela Pesada 220</h3>
-                    <div class="s-card-meta">Unisex · Algodón estructurado</div>
-                    <div class="s-card-foot">
-                      <span class="s-price">$ 39.990</span>
-                      <a class="s-btn secondary" style="padding:6px 11px;font-size:12px;" href="#" onclick="return false;">Estampar →</a>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="s-card">
-                  <div class="s-card-img">
-                    <img src="/images/qatar-oversize.png" alt="Qatar Oversize" />
-                    <span class="s-tag">Premium · Oversize</span>
-                  </div>
-                  <div class="s-card-body">
-                    <h3>Qatar Oversize</h3>
-                    <div class="s-card-meta">Alto gramaje · Ideal espalda carta</div>
-                    <div class="s-card-foot">
-                      <span class="s-price">$ 59.970</span>
-                      <a class="s-btn secondary" style="padding:6px 11px;font-size:12px;" href="#" onclick="return false;">Estampar →</a>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <!-- FOOTER -->
           <div class="wrap">
-            <footer class="s-foot">
-              <span><strong>DE CERO</strong> · Cra 15 #20a16, Armenia, Quindío</span>
-              <span>WhatsApp +57 312 364 0044 · @decero.personalizado</span>
-            </footer>
+            <div class="bh-cards stack-m">
+              <div class="bh-card">
+                <img src="/images/algodon-licrado.png" alt="Algodón Licrado" />
+                <div class="bh-card-b"><h3>Algodón Licrado</h3><span class="p">$19.990 · 185 g/m²</span></div>
+              </div>
+              <div class="bh-card">
+                <img src="/images/tela-pesada-220.png" alt="Tela Pesada 220" />
+                <div class="bh-card-b"><h3>Tela Pesada 220</h3><span class="p">$39.990 · 220 g/m²</span></div>
+              </div>
+              <div class="bh-card">
+                <img src="/images/qatar-oversize.png" alt="Qatar Oversize" />
+                <div class="bh-card-b"><h3>Qatar Oversize</h3><span class="p">$59.970 · Premium</span></div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- =======================================================
+             OPCIÓN 2: BOTANICAL COTTON & INK (CENTRADO EDITORIAL)
+             ======================================================= -->
+        <div class="opt-view v-moss" id="view-moss">
+          <div class="ms-nav">
+            <div class="ms-brand">
+              <img src="/images/logo-decero-mark.png" alt="DE CERO" />
+              <span>DE CERO</span>
+            </div>
+            <a class="ms-btn" href="#" onclick="return false;">Diseñar prenda 3D</a>
+          </div>
+
+          <section class="ms-hero">
+            <div class="wrap">
+              <div class="ms-eyebrow">Estampado textil · Cra 15 #20a16, Armenia</div>
+              <h1>Algodón de alto gramaje, <em>estampado a tu medida</em></h1>
+              <p class="ms-lead">
+                Diez referencias seleccionadas por su caída y fijación de tinta. Sube tu diseño, pruébalo en 3D y recibe tu pedido en Armenia o todo el país.
+              </p>
+              <div class="ms-ctas">
+                <a class="ms-btn" href="#" onclick="return false;">Diseñar prenda 3D</a>
+                <a class="ms-btn ghost" href="#" onclick="return false;">Ver catálogo y telas</a>
+              </div>
+              <div class="ms-banner">
+                <img src="/images/catalogo-banner.png" alt="Colección textil DE CERO" />
+              </div>
+            </div>
+          </section>
+
+          <section class="ms-editorial">
+            <div class="wrap ms-2col stack-m">
+              <div>
+                <div class="ms-eyebrow" style="margin-bottom:8px;">Tarifas claras de impresión</div>
+                <h2 style="margin:0 0 18px;font-family:'Fraunces',serif;font-size:34px;font-weight:500;">Un precio fijo por formato, o exacto por cm²</h2>
+                <div class="ms-list">
+                  <div class="ms-row"><div><strong>Pequeño (7×7 cm)</strong><br /><span>Escudos, pecho izquierdo y mangas</span></div><b>$ 4.500</b></div>
+                  <div class="ms-row"><div><strong>Mediano (15×15 cm)</strong><br /><span>Gráfico central frente o espalda</span></div><b>$ 8.000</b></div>
+                  <div class="ms-row"><div><strong>Grande (Carta)</strong><br /><span>Estampado protagonista vertical u horizontal</span></div><b>$ 10.000</b></div>
+                  <div class="ms-row"><div><strong>Diseño especial</strong><br /><span>Sin límite de tamaño · 12% OFF desde 6 uds.</span></div><b>$ 200 / cm²</b></div>
+                </div>
+              </div>
+              <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(42,42,38,0.14);">
+                <img src="/images/tela-pesada-220.png" alt="Tela Pesada 220" style="width:100%;aspect-ratio:4/3;object-fit:cover;" />
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =======================================================
+             OPCIÓN 3: LUXURY NOIR & GOLD FOIL (SPLIT INVERTIDO)
+             ======================================================= -->
+        <div class="opt-view v-noir" id="view-noir">
+          <div class="nr-nav">
+            <div class="nr-brand">
+              <img src="/images/logo-decero-mark.png" alt="DE CERO" />
+              <span>DE CERO · STUDIO</span>
+            </div>
+            <a class="nr-btn" href="#" onclick="return false;">Diseñar en 3D</a>
+          </div>
+
+          <section class="nr-hero stack-m">
+            <div class="nr-photo">
+              <img src="/images/qatar-oversize.png" alt="Qatar Oversize DE CERO" />
+            </div>
+            <div class="nr-copy">
+              <span class="nr-kicker">Colección personalizada · Armenia</span>
+              <h1>Tu marca, en <em>prendas de autor</em></h1>
+              <p class="nr-lead">
+                Telas pesadas de 220 y 265 g/m², siluetas oversize y estampado de alta definición. Previsualiza cada costura y ubicación en nuestro configurador 3D.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+                <a class="nr-btn" href="#" onclick="return false;">Diseñar prenda 3D</a>
+                <a class="nr-btn outline" href="#" onclick="return false;">Cotizar lotes (12% OFF)</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="nr-strip">
+            <div class="wrap nr-3 stack-m">
+              <div class="nr-item">
+                <small>01 · Prendas base</small>
+                <h3>Desde $16.100</h3>
+                <p>10 referencias en líneas Básica, Media y Premium para dama, caballero y niños.</p>
+              </div>
+              <div class="nr-item">
+                <small>02 · Estampado de precisión</small>
+                <h3>Desde $4.500</h3>
+                <p>Pequeño 7×7, Mediano 15×15, Grande Carta o tarifa exacta de $200 por cm².</p>
+              </div>
+              <div class="nr-item">
+                <small>03 · Tienda física</small>
+                <h3>Cra 15 #20a16</h3>
+                <p>Conoce las telas en Armenia, Quindío o coordina tu pedido directo por WhatsApp.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =======================================================
+             OPCIÓN 4: SWISS BLUEPRINT + COTIZADOR EN VIVO
+             ======================================================= -->
+        <div class="opt-view v-swiss" id="view-swiss">
+          <div class="sw-nav">
+            <div class="sw-brand">
+              <img src="/images/logo-decero-mark.png" alt="DE CERO" />
+              <span>DE CERO</span>
+            </div>
+            <a class="sw-btn" href="#" onclick="return false;">Abrir configurador 3D</a>
+          </div>
+
+          <section class="sw-hero">
+            <div class="wrap sw-grid stack-m">
+              <div>
+                <div class="sw-code">CATÁLOGO & ESTAMPADO · ARMENIA, QUINDÍO</div>
+                <h1>Cotiza tu camiseta estampada en segundos.</h1>
+                <p class="sw-lead">
+                  Precios transparentes desde 1 unidad y 12% de descuento automático a partir de 6 prendas iguales. Prueba tu diseño en 3D sin compromiso.
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a class="sw-btn" href="#" onclick="return false;">Diseñar prenda 3D →</a>
+                  <a class="sw-btn alt" href="#" onclick="return false;">Escribir por WhatsApp</a>
+                </div>
+                <div class="sw-thumbs">
+                  <img src="/images/piel-durazno.png" alt="Piel de Durazno" />
+                  <img src="/images/tela-pesada-220.png" alt="Tela Pesada 220" />
+                  <img src="/images/qatar-oversize.png" alt="Qatar Oversize" />
+                </div>
+              </div>
+
+              <!-- COTIZADOR INTERACTIVO EN VIVO -->
+              <div class="sw-calc">
+                <div class="sw-calc-head">
+                  <strong>Cotizador rápido de estampado</strong>
+                  <span>EN VIVO · COP</span>
+                </div>
+                <div class="sw-field">
+                  <label for="calc-garment">1. Prenda base</label>
+                  <select id="calc-garment">
+                    <option value="16980">Piel de Durazno (170g) — $16.980</option>
+                    <option value="19990">Algodón Licrado (185g) — $19.990</option>
+                    <option value="39990" selected>Tela Pesada 220 (220g) — $39.990</option>
+                    <option value="59970">Qatar Oversize (Premium) — $59.970</option>
+                  </select>
+                </div>
+                <div class="sw-field">
+                  <label for="calc-print">2. Área de estampado</label>
+                  <select id="calc-print">
+                    <option value="4500">Pequeño (7×7 cm) — +$4.500</option>
+                    <option value="8000">Mediano (15×15 cm) — +$8.000</option>
+                    <option value="10000" selected>Grande (Carta) — +$10.000</option>
+                    <option value="18000">Frente + Espalda (Mediano + Carta) — +$18.000</option>
+                  </select>
+                </div>
+                <div class="sw-field">
+                  <label for="calc-qty">3. Cantidad (12% OFF desde 6 uds.)</label>
+                  <input id="calc-qty" type="number" min="1" max="500" value="6" />
+                </div>
+                <div class="sw-total-box">
+                  <div>
+                    <small id="calc-unit-note">Unitario con descuento</small>
+                    <strong id="calc-total">$ 263.947</strong>
+                  </div>
+                  <span class="sw-disc" id="calc-disc-tag">12% OFF APLICADO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =======================================================
+             OPCIÓN 5: INDUSTRIAL SAFETY & BENTO LAB
+             ======================================================= -->
+        <div class="opt-view v-bento" id="view-bento">
+          <div class="bn-nav">
+            <div class="bn-brand">
+              <img src="/images/logo-decero-mark.png" alt="DE CERO" />
+              <span>DE CERO LAB</span>
+            </div>
+            <a class="bn-btn" href="#" onclick="return false;">Diseñar en 3D →</a>
+          </div>
+
+          <div class="wrap bn-wrap">
+            <div class="bento-grid stack-m">
+              <div class="b-cell b-hero">
+                <div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ff4a1f;letter-spacing:0.12em;">PRINT LAB · ARMENIA</span>
+                  <h1 style="margin-top:10px;">Estampa tu prenda en 3D.</h1>
+                </div>
+                <p>10 referencias listas para estampar en frente, espalda y mangas. Sube tu logo, gira 360° y confirma tu pedido por WhatsApp.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a class="bn-btn" href="#" onclick="return false;">Abrir estudio 3D</a>
+                </div>
+              </div>
+
+              <div class="b-cell b-photo">
+                <img src="/images/catalogo-banner.png" alt="Prendas DE CERO" />
+                <div class="b-photo-badge">10 REFERENCIAS · BÁSICA / MEDIA / PREMIUM</div>
+              </div>
+
+              <div class="b-cell b-stat">
+                <strong>$4.500</strong>
+                <span>Estampado desde 7×7 cm hasta formato Carta ($10.000) o especial por cm².</span>
+              </div>
+
+              <div class="b-cell b-accent">
+                <div>
+                  <strong>12% OFF</strong>
+                  <span>Automático desde 6 unidades iguales para marcas y dotaciones.</span>
+                </div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:12px;">CRA 15 #20A16 · ARMENIA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </main>
 
     <script>
-      const PROPOSALS = {
-        taller: {
-          name: '1. Taller Serigráfico — Steel & Print Orange',
-          desc: 'Estética técnica de taller de estampado: fondo piedra neutro que no compite con los colores de las camisas, marcas de registro y acento naranja tinta.',
-          paletteName: '#EEEEB · #1C1D1F · #C2501B',
-          swatches: ['#eeeeeb', '#e1e1dd', '#1c1d1f', '#c2501b'],
-          typo: 'Instrument Sans + JetBrains Mono',
-          skills: 'taste-skill (workshop) + UI/UX Pro Max',
-          best: 'Claridad total en áreas cm², confianza técnica y lotes/empresas',
-          kicker: 'TALLER DE ESTAMPADO · ARMENIA, QUINDÍO',
-          h1: 'Estampado profesional y camisetas personalizadas en Armenia',
-          lead: 'Sube tu logo o ilustración, elige el área exacta desde $4.500 y pruébalo en 3D sobre 10 referencias de prenda desde $16.100.',
+      const META = {
+        bauhaus: {
+          name: '1. Bauhaus Print Press',
+          desc: 'Inspirado en imprenta constructivista: bordes negros 2px, sombras duras desplazadas, bloques CMYK y simulador de área interactivo.',
+          palette: '#DFDEDB · #1040C0 · #D02020 · #F0C020',
+          swatches: ['#dfdedb', '#121212', '#1040c0', '#d02020', '#f0c020'],
+          typo: 'Outfit Black 900 + JetBrains Mono',
+          skills: 'UI/UX Pro Max (Bauhaus) + taste-skill (Stone & Blueprint)',
+          arch: 'Póster Constructivista + Simulador',
+          best: 'Marca creativa con altísima recordación visual y personalidad.',
         },
-        street: {
-          name: '2. Streetwear Drop & Ink — Signal Red & White',
-          desc: 'Alto contraste tipo marca urbana (Supreme / Print Drop): blanco galería limpio, negro sólido, bordes rectos 0px y rojo señal exclusivo para CTAs y estampado.',
-          paletteName: '#FFFFFF · #0A0A0A · #D92B21',
-          swatches: ['#ffffff', '#f2f2f2', '#0a0a0a', '#d92b21'],
-          typo: 'Anton + Inter + JetBrains Mono',
-          skills: 'taste-skill (retail) + UI/UX Pro Max (Exaggerated Minimalism)',
-          best: 'Público joven, streetwear, oversize y marcas independientes',
-          kicker: 'PRINT DROP · CRA 15 #20A16 · ARMENIA',
-          h1: 'CAMISETAS Y ESTAMPADOS A TU MEDIDA EN 3D',
-          lead: 'Prendas básicas, pesadas 220g y oversize listas para tu diseño. Estampado desde $4.500 y 12% OFF desde 6 unidades.',
+        moss: {
+          name: '2. Botanical Cotton & Ink',
+          desc: 'Composición editorial centrada con fotografía panorámica full-width, tonos arena y verde musgo que transmiten calidad de algodón y calma.',
+          palette: '#DDD6C6 · #2A2A26 · #4F6238',
+          swatches: ['#ddd6c6', '#d2cab8', '#2a2a26', '#4f6238'],
+          typo: 'Fraunces + Plus Jakarta Sans',
+          skills: 'taste-skill (Sand & Moss) + UI/UX Pro Max (Editorial)',
+          arch: 'Hero Centrado + Panorámica + Tabla Editorial',
+          best: 'Clientes que valoran la calidad de la tela y acabados suaves.',
         },
-        atelier: {
-          name: '3. Atelier Textil Editorial — Flour & Terracotta',
-          desc: 'Evolución cálida y sofisticada de la paleta actual de DE CERO: algodón crudo, serif editorial de moda y acento terracota para destacar calidad textil y acabado.',
-          paletteName: '#F6F1E7 · #2B241E · #A3472B',
-          swatches: ['#f6f1e7', '#ebe3d4', '#2b241e', '#a3472b'],
+        noir: {
+          name: '3. Luxury Noir & Gold Foil',
+          desc: 'Hero split invertido de moda de lujo: fotografía protagonista a la izquierda, serif refinada en oro mate a la derecha sobre negro cálido.',
+          palette: '#0C0A08 · #181512 · #C9A45A',
+          swatches: ['#0c0a08', '#181512', '#ffffff', '#c9a45a'],
           typo: 'Playfair Display + Inter',
-          skills: 'taste-skill (earth craft) + UI/UX Pro Max (Classic Editorial)',
-          best: 'Posicionamiento premium, regalos personalizados y marcas boutique',
-          kicker: 'ATELIER DE ESTAMPADO TEXTIL · ARMENIA',
-          h1: 'Prendas de alto gramaje, estampadas a tu medida',
-          lead: 'Desde algodón licrado hasta tela pesada y oversize. Visualiza cada detalle de tu estampado en 3D antes de producir.',
+          skills: 'taste-skill (Warm Black & Gold) + UI/UX Pro Max (Luxury)',
+          arch: 'Split Asimétrico 50/50 de Boutique',
+          best: 'Posicionar la línea Premium, Oversize y colecciones cápsula.',
         },
-        newsprint: {
-          name: '4. Newsprint & Brass Studio — Paper Grey & Brass',
-          desc: 'Inspirado en prensa gráfica y fanzines: papel gris cálido, contrastes invertidos en carbón y acento amarillo tinta para resaltar precios y descuentos por volumen.',
-          paletteName: '#E8E8E3 · #181715 · #BFB21A',
-          swatches: ['#e8e8e3', '#dcdcd6', '#181715', '#bfb21a'],
-          typo: 'Bebas Neue + Inter + JetBrains Mono',
-          skills: 'taste-skill (newsprint) + UI/UX Pro Max (Editorial Grid)',
-          best: 'Merch de bandas, eventos, creativos y emprendimientos locales',
-          kicker: 'PRENSA TEXTIL · ARMENIA, QUINDÍO',
-          h1: 'TU ARTE EN TELA · COTIZA Y ESTAMPA EN 3D',
-          lead: '10 referencias en stock, 4 formatos de impresión y cálculo exacto por cm². Sin mínimos: desde 1 prenda hasta lotes.',
+        swiss: {
+          name: '4. Swiss Blueprint + Cotizador en Vivo',
+          desc: 'Blanco suizo impecable con azul plano técnico y una calculadora interactiva en portada para cotizar prenda + estampado + 12% OFF al instante.',
+          palette: '#FFFFFF · #F4F4F4 · #111111 · #1A4BE0',
+          swatches: ['#ffffff', '#f4f4f4', '#111111', '#1a4be0'],
+          typo: 'Inter + JetBrains Mono',
+          skills: 'taste-skill (Sheet & Biro) + UI/UX Pro Max (Minimal Swiss)',
+          arch: 'Grilla Suiza + Cotizador Interactivo',
+          best: 'Máxima conversión: empresas, eventos y clientes que buscan precio ya.',
         },
-        darklab: {
-          name: '5. Darkroom 3D Print Lab — Obsidian & Acid Lime',
-          desc: 'Estudio oscuro fotográfico que unifica la landing con el visor 3D. El verde técnico resalta únicamente las guías de área imprimible y el CTA principal.',
-          paletteName: '#0E0E0D · #F5F1EA · #A3E635',
-          swatches: ['#0e0e0d', '#1b1b18', '#f5f1ea', '#a3e635'],
-          typo: 'Space Grotesk + Inter + JetBrains Mono',
-          skills: 'UI/UX Pro Max (3D Product Preview + Dark Studio)',
-          best: 'Maximizar el impacto del configurador 3D y resaltar colores del estampado',
-          kicker: '3D PRINT STUDIO · ARMENIA, QUINDÍO',
-          h1: 'Diseña tu estampado en 3D con precisión milimétrica',
-          lead: 'Coloca tu diseño en pecho, espalda o mangas, verifica el área exacta en cm² y confirma tu pedido directo por WhatsApp.',
+        bento: {
+          name: '5. Industrial Safety & Bento Lab',
+          desc: 'Mosaico Bento Grid en grafito mate y naranja seguridad: toda la propuesta de valor (3D, catálogo, tarifas y 12% OFF) visible en una sola pantalla.',
+          palette: '#18191B · #222427 · #EFF0F1 · #FF4A1F',
+          swatches: ['#18191b', '#222427', '#eff0f1', '#ff4a1f'],
+          typo: 'Syne + Space Grotesk + JetBrains Mono',
+          skills: 'taste-skill (Graphite & Orange) + UI/UX Pro Max (Bento Grid)',
+          arch: 'Bento Grid Modular de Estudio 3D',
+          best: 'Impacto moderno inmediato, ideal para destacar el configurador 3D.',
         },
       };
 
-      const ZONES = {
-        pequeno: { w: '16%', h: '19%', top: '34%', left: '61%', label: '7×7 CM · $4.500', price: '$ 4.500' },
-        mediano: { w: '28%', h: '34%', top: '44%', left: '50%', label: '15×15 CM · $8.000', price: '$ 8.000' },
-        grande:  { w: '38%', h: '48%', top: '48%', left: '50%', label: 'CARTA · $10.000', price: '$ 10.000' },
-        especial:{ w: '48%', h: '60%', top: '50%', left: '50%', label: 'ESPECIAL · $200/cm²', price: '$ 200 / cm²' },
-      };
-
-      const site = document.getElementById('site');
-      const frame = document.getElementById('preview-frame');
       const tabs = [...document.querySelectorAll('.ex-tab')];
+      const views = [...document.querySelectorAll('.opt-view')];
+      const frame = document.getElementById('preview-frame');
 
-      function selectTheme(id) {
-        const p = PROPOSALS[id];
-        if (!p) return;
-        site.dataset.theme = id;
+      function pick(id) {
+        const m = META[id];
+        if (!m) return;
         tabs.forEach((t) => t.classList.toggle('active', t.dataset.pick === id));
-        document.getElementById('spec-name').textContent = p.name;
-        document.getElementById('spec-desc').textContent = p.desc;
-        document.getElementById('spec-palette-name').textContent = p.paletteName;
-        document.getElementById('spec-typo').textContent = p.typo;
-        document.getElementById('spec-skills').textContent = p.skills;
-        document.getElementById('spec-best').textContent = p.best;
-        document.getElementById('hero-kicker').textContent = p.kicker;
-        document.getElementById('hero-h1').textContent = p.h1;
-        document.getElementById('hero-lead').textContent = p.lead;
-        const sw = document.getElementById('spec-swatches');
-        sw.innerHTML = p.swatches.map((hex) => `<span class="sw-mini" style="background:${hex}" title="${hex}"></span>`).join('');
+        views.forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
+        document.getElementById('spec-name').textContent = m.name;
+        document.getElementById('spec-desc').textContent = m.desc;
+        document.getElementById('spec-palette').textContent = m.palette;
+        document.getElementById('spec-typo').textContent = m.typo;
+        document.getElementById('spec-skills').textContent = m.skills;
+        document.getElementById('spec-arch').textContent = m.arch;
+        document.getElementById('spec-best').textContent = m.best;
+        document.getElementById('spec-swatches').innerHTML = m.swatches
+          .map((hex) => `<span class="sw-mini" style="background:${hex}" title="${hex}"></span>`)
+          .join('');
       }
 
-      tabs.forEach((t) => t.addEventListener('click', () => selectTheme(t.dataset.pick)));
+      tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.pick)));
 
       document.querySelectorAll('.ex-vp-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -663,29 +793,49 @@
         });
       });
 
-      const zoneBox = document.getElementById('zone-box');
-      const zoneLabel = document.getElementById('zone-label');
-      const zonePrice = document.getElementById('zone-price-live');
-      document.querySelectorAll('.zone-pill').forEach((btn) => {
+      // Simulador de área en Opción 1 (Bauhaus)
+      const BHZ = {
+        pequeno: { w: '16%', h: '19%', top: '34%', left: '61%', lbl: '7×7 CM', price: '7×7 CM · $4.500' },
+        mediano: { w: '28%', h: '34%', top: '44%', left: '50%', lbl: '15×15', price: '15×15 CM · $8.000' },
+        grande:  { w: '38%', h: '48%', top: '48%', left: '50%', lbl: 'CARTA', price: 'CARTA · $10.000' },
+        especial:{ w: '50%', h: '62%', top: '50%', left: '50%', lbl: 'CM²', price: 'ESPECIAL · $200/cm²' },
+      };
+      document.querySelectorAll('[data-bhz]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const z = ZONES[btn.dataset.zone];
-          document.querySelectorAll('.zone-pill').forEach((b) => b.classList.toggle('active', b === btn));
-          zoneBox.style.width = z.w;
-          zoneBox.style.height = z.h;
-          zoneBox.style.top = z.top;
-          zoneBox.style.left = z.left;
-          zoneLabel.textContent = z.label;
-          zonePrice.innerHTML = `Estampado: <span>${z.price}</span>`;
+          const z = BHZ[btn.dataset.bhz];
+          document.querySelectorAll('[data-bhz]').forEach((b) => b.classList.toggle('active', b === btn));
+          const box = document.getElementById('bh-zone');
+          box.style.width = z.w; box.style.height = z.h; box.style.top = z.top; box.style.left = z.left;
+          document.getElementById('bh-zone-lbl').textContent = z.lbl;
+          document.getElementById('bh-live-price').textContent = z.price;
         });
       });
 
+      // Cotizador en vivo en Opción 4 (Swiss)
+      const fmt = (n) => '$ ' + Math.round(n).toLocaleString('es-CO');
+      function updateCalc() {
+        const g = Number(document.getElementById('calc-garment').value) || 0;
+        const p = Number(document.getElementById('calc-print').value) || 0;
+        const q = Math.max(1, Number(document.getElementById('calc-qty').value) || 1);
+        const hasDisc = q >= 6;
+        const unit = (g + p) * (hasDisc ? 0.88 : 1);
+        const total = unit * q;
+        document.getElementById('calc-total').textContent = fmt(total);
+        document.getElementById('calc-unit-note').textContent = `${fmt(unit)} c/u × ${q} ${q === 1 ? 'prenda' : 'prendas'}`;
+        document.getElementById('calc-disc-tag').textContent = hasDisc ? '12% OFF APLICADO' : '6+ UDS = 12% OFF';
+      }
+      ['calc-garment', 'calc-print', 'calc-qty'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateCalc);
+      });
+      updateCalc();
+
       document.addEventListener('keydown', (e) => {
-        const order = ['taller', 'street', 'atelier', 'newsprint', 'darklab'];
+        const order = ['bauhaus', 'moss', 'noir', 'swiss', 'bento'];
         const idx = Number(e.key) - 1;
-        if (idx >= 0 && idx < order.length) selectTheme(order[idx]);
+        if (idx >= 0 && idx < order.length) pick(order[idx]);
       });
 
-      selectTheme('taller');
+      pick('bauhaus');
     </script>
   </body>
 </html>
