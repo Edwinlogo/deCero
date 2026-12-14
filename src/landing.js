@@ -2,6 +2,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
+import '@fontsource/bebas-neue/latin-400.css';
 import './landing.css';
 import { CONFIG, money } from './config.js';
 
@@ -162,7 +163,10 @@ function renderCatalog() {
         </div>
 
         <div class="prod-colors">
-          <span class="prod-spec-label">Colores del inventario</span>
+          <div class="prod-color-head">
+            <span class="prod-spec-label">Colores del inventario</span>
+            <span class="prod-color-selected" data-selected-color></span>
+          </div>
           ${renderColorSwatches(ref)}
         </div>
 
@@ -188,16 +192,24 @@ function renderCatalog() {
       </div>
     `;
     const link = $('.prod-link', card);
+    const selectedColorEl = $('[data-selected-color]', card);
     $$('.color-dot[data-color-hex]', card).forEach((dot) => {
       dot.addEventListener('click', () => {
         const wasActive = dot.classList.contains('active');
-        $$('.color-dot', card).forEach((d) => d.classList.remove('active'));
+        $$('.color-dot', card).forEach((d) => {
+          d.classList.remove('active');
+          d.setAttribute('aria-pressed', 'false');
+        });
         let nextColor = defaultColor;
         let nextCollar = defaultCollar;
         if (!wasActive) {
           dot.classList.add('active');
+          dot.setAttribute('aria-pressed', 'true');
           nextColor = dot.dataset.colorHex || defaultColor;
           nextCollar = dot.dataset.collarHex || (ref.customCollar ? nextColor : defaultCollar);
+          if (selectedColorEl) selectedColorEl.textContent = dot.dataset.colorName || '';
+        } else if (selectedColorEl) {
+          selectedColorEl.textContent = '';
         }
         link.dataset.color = nextColor;
         link.dataset.collarColor = nextCollar;
@@ -217,9 +229,11 @@ function renderCatalog() {
 $$('#line-filters .filter-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     activeLine = btn.dataset.line;
-    $$('#line-filters .filter-btn').forEach((b) =>
-      b.classList.toggle('active', b === btn),
-    );
+    $$('#line-filters .filter-btn').forEach((b) => {
+      const isAct = b === btn;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', String(isAct));
+    });
     renderCatalog();
   });
 });
@@ -261,7 +275,40 @@ CONFIG.printSpaces.forEach((sp) => {
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-// 5. Integración del Diseñador 3D conservando la barra superior DE CERO
+// 5. Menú móvil accesible
+const navMenuBtn = $('#nav-menu-btn');
+const mobileNav = $('#mobile-nav');
+
+function setMobileNavOpen(open) {
+  if (!mobileNav || !navMenuBtn) return;
+  mobileNav.hidden = !open;
+  navMenuBtn.setAttribute('aria-expanded', String(open));
+  navMenuBtn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+}
+
+navMenuBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setMobileNavOpen(mobileNav.hidden);
+});
+
+document.addEventListener('click', (e) => {
+  if (mobileNav && !mobileNav.hidden && !e.target.closest('.nav-wrap')) {
+    setMobileNavOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileNav && !mobileNav.hidden) {
+    setMobileNavOpen(false);
+    navMenuBtn?.focus();
+  }
+});
+
+$$('#mobile-nav a').forEach((link) => {
+  link.addEventListener('click', () => setMobileNavOpen(false));
+});
+
+// 6. Integración del Diseñador 3D conservando la barra superior DE CERO
 const studioView = $('#personalizador-view');
 const studioFrame = $('#studio-frame');
 const navStudioBtn = $('#nav-studio-btn');
@@ -272,6 +319,7 @@ const navCartCount = $('#nav-cart-count');
 let studioLoaded = false;
 
 function openStudio({ line = '', ref = '', audience = '', color = '', collarColor = '' } = {}, pushHash = true) {
+  setMobileNavOpen(false);
   document.body.classList.add('studio-open');
   studioView.hidden = false;
   navStudioBtn.hidden = true;

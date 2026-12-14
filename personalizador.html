@@ -57,8 +57,28 @@
             </svg>
             <span class="badge" id="cart-count">0</span>
           </button>
+          <button
+            type="button"
+            class="icon-pill topbar-menu-btn"
+            id="studio-menu-btn"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="studio-mobile-nav"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
         </div>
       </header>
+      <nav id="studio-mobile-nav" class="studio-mobile-nav" aria-label="Navegación móvil" hidden>
+        <a href="/#catalogo">Catálogo</a>
+        <a href="/#estampado">Estampado</a>
+        <a href="/#como-funciona">Cómo funciona</a>
+        <a href="/#tienda">Tienda física</a>
+      </nav>
 
       <main class="workspace">
         <section class="stage" id="stage">
@@ -84,7 +104,7 @@
                 </div>
               </div>
 
-              <button class="fbtn active icon-only" id="btn-guides" title="Edición activa (pulsar para bloquear)" aria-label="Bloquear edición">
+              <button class="fbtn active icon-only" id="btn-guides" title="Edición activa (pulsar para bloquear)" aria-label="Bloquear edición" aria-pressed="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="11" width="15" height="11" rx="2" ry="2"/><path d="M12.5 11V6.5a4.5 4.5 0 0 1 9 0V8"/><circle cx="9.5" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>
                 </svg>
@@ -116,8 +136,16 @@
             </div>
 
             <div class="float-group">
-              <button class="fbtn icon-only" id="btn-undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>↶</button>
-              <button class="fbtn icon-only" id="btn-redo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled>↷</button>
+              <button class="fbtn icon-only" id="btn-undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+                </svg>
+              </button>
+              <button class="fbtn icon-only" id="btn-redo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>
+                </svg>
+              </button>
               <button class="fbtn icon-only" id="btn-designs" title="Mis diseños" aria-label="Mis diseños">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
@@ -131,23 +159,29 @@
             </div>
           </div>
 
-          <button class="stage-add-pill" id="stage-add-pill" hidden>＋ Imagen</button>
-          <div class="stage-hint" id="stage-hint">Arrastra para girar 360° · Zoom con rueda o pellizco · Toca la camisa para añadir o mover un diseño</div>
+          <button class="stage-add-pill" id="stage-add-pill" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Imagen</span>
+          </button>
+          <div class="stage-hint" id="stage-hint">
+            <span class="hint-desktop">Arrastra para girar 360° · Zoom con rueda o pellizco · Toca la camisa para añadir o mover un diseño</span>
+            <span class="hint-mobile">Gira 360° · Toca la prenda para diseñar</span>
+          </div>
           <div class="drop-overlay" id="drop-overlay">Suelta tu imagen aquí</div>
           <div class="loading" id="loading"><div class="spinner"></div>Cargando modelo 3D…</div>
           <div class="offline-pill" id="offline-pill" hidden>Sin conexión · tu trabajo se guarda en el dispositivo</div>
         </section>
 
         <aside class="panel">
-          <nav class="tabs" id="tabs">
-            <button class="tab active" data-tab="product">Prenda</button>
-            <button class="tab" data-tab="add">Diseño</button>
-            <button class="tab" data-tab="price">Precio</button>
+          <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones del configurador">
+            <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="tab-product" data-tab="product">Prenda</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-add" data-tab="add">Diseño</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-price" data-tab="price">Precio</button>
           </nav>
 
           <div class="tab-pages">
             <!-- PRENDA -->
-            <section class="page active" id="tab-product">
+            <section class="page active" id="tab-product" role="tabpanel">
               <h3>Público</h3>
               <div class="seg" id="seg-audience"></div>
 
@@ -173,7 +207,7 @@
             </section>
 
             <!-- DISEÑO -->
-            <section class="page" id="tab-add">
+            <section class="page" id="tab-add" role="tabpanel">
               <h3>Imagen o Logo</h3>
               <label class="dropzone" id="dropzone">
                 <input type="file" id="file-input" accept="image/*" hidden />
@@ -212,7 +246,7 @@
             </section>
 
             <!-- PRECIO / LIQUIDACIÓN -->
-            <section class="page" id="tab-price">
+            <section class="page" id="tab-price" role="tabpanel">
               <h3>Prenda seleccionada</h3>
               <div class="summary-card" id="product-summary"></div>
 
@@ -249,19 +283,32 @@
 
     <!-- Carrito -->
     <dialog id="dlg-cart" class="drawer">
-      <div class="dlg-head"><h2>Tu carrito</h2><button class="icon-btn close" data-close>✕</button></div>
+      <div class="dlg-head"><h2>Tu carrito</h2><button type="button" class="icon-btn close" data-close aria-label="Cerrar carrito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
       <div class="dlg-body" id="cart-items"></div>
       <div class="dlg-foot" id="cart-foot"></div>
     </dialog>
 
     <!-- Checkout -->
     <dialog id="dlg-checkout" class="modal">
-      <div class="dlg-head"><h2>Finalizar pedido</h2><button class="icon-btn close" data-close>✕</button></div>
-      <form id="checkout-form" class="dlg-body form">
-        <label>Nombre completo<input name="name" required autocomplete="name" /></label>
-        <label>Teléfono / WhatsApp<input name="phone" required inputmode="tel" autocomplete="tel" /></label>
-        <label>Correo electrónico<input name="email" type="email" autocomplete="email" /></label>
-        <label>Dirección de entrega<textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+      <div class="dlg-head"><h2>Finalizar pedido</h2><button type="button" class="icon-btn close" data-close aria-label="Cerrar finalizar pedido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <form id="checkout-form" class="dlg-body form" novalidate>
+        <div class="form-error-summary" id="checkout-errors" role="alert" tabindex="-1" hidden></div>
+        <label>Nombre completo
+          <input name="name" id="co-name" required autocomplete="name" />
+          <span class="field-error" data-error-for="name"></span>
+        </label>
+        <label>Teléfono / WhatsApp
+          <input name="phone" id="co-phone" required inputmode="tel" autocomplete="tel" />
+          <span class="field-error" data-error-for="phone"></span>
+        </label>
+        <label>Correo electrónico
+          <input name="email" id="co-email" type="email" autocomplete="email" />
+          <span class="field-error" data-error-for="email"></span>
+        </label>
+        <label>Dirección de entrega
+          <textarea name="address" id="co-address" rows="2" required autocomplete="street-address"></textarea>
+          <span class="field-error" data-error-for="address"></span>
+        </label>
         <label>Notas (opcional)<textarea name="notes" rows="2"></textarea></label>
         <div class="checkout-total" id="checkout-total"></div>
         <button class="btn primary big" type="submit">Confirmar</button>
@@ -271,9 +318,10 @@
 
     <!-- Mis diseños -->
     <dialog id="dlg-designs" class="modal">
-      <div class="dlg-head"><h2>Mis diseños</h2><button class="icon-btn close" data-close>✕</button></div>
+      <div class="dlg-head"><h2>Mis diseños</h2><button type="button" class="icon-btn close" data-close aria-label="Cerrar mis diseños"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
       <div class="dlg-body">
         <form id="save-form" class="row gap">
+          <label class="sr-only" for="design-name">Nombre del diseño</label>
           <input id="design-name" placeholder="Nombre del diseño" maxlength="40" required />
           <button class="btn primary" type="submit">Guardar</button>
         </form>
@@ -284,7 +332,7 @@
 
     <!-- Exportar -->
     <dialog id="dlg-export" class="modal small">
-      <div class="dlg-head"><h2>Exportar</h2><button class="icon-btn close" data-close>✕</button></div>
+      <div class="dlg-head"><h2>Exportar</h2><button type="button" class="icon-btn close" data-close aria-label="Cerrar exportar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
       <div class="dlg-body export-list">
         <button class="btn wide icon-label" data-export="mock-front">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
@@ -305,7 +353,7 @@
       </div>
     </dialog>
 
-    <div class="toasts" id="toasts"></div>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

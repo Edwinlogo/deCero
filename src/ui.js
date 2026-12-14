@@ -66,11 +66,34 @@ export function initUI(viewer) {
   const app = $('#app');
   const stage = $('#stage');
 
+  // ---------------- Menú móvil standalone ----------------
+  const studioMenuBtn = $('#studio-menu-btn');
+  const studioMobileNav = $('#studio-mobile-nav');
+  function setStudioMenuOpen(open) {
+    if (!studioMobileNav || !studioMenuBtn) return;
+    studioMobileNav.hidden = !open;
+    studioMenuBtn.setAttribute('aria-expanded', String(open));
+    studioMenuBtn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+  }
+  studioMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setStudioMenuOpen(studioMobileNav.hidden);
+  });
+  document.addEventListener('click', (e) => {
+    if (studioMobileNav && !studioMobileNav.hidden && !e.target.closest('.topbar, #studio-mobile-nav')) {
+      setStudioMenuOpen(false);
+    }
+  });
+
   // ---------------- Pestañas ----------------
   let currentTab = 'product';
   function showTab(name) {
     currentTab = name;
-    $$('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+    $$('.tab').forEach((t) => {
+      const isAct = t.dataset.tab === name;
+      t.classList.toggle('active', isAct);
+      t.setAttribute('aria-selected', String(isAct));
+    });
     $$('.page').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
     $('#buybar').hidden = name === 'price';
   }
@@ -830,6 +853,7 @@ export function initUI(viewer) {
     state.guides = !state.guides;
     const btn = e.currentTarget;
     btn.classList.toggle('active', state.guides);
+    btn.setAttribute('aria-pressed', String(state.guides));
     btn.innerHTML = state.guides ? UNLOCK_SVG : LOCK_SVG;
     btn.title = state.guides ? 'Edición activa (pulsar para bloquear)' : 'Diseño bloqueado (pulsar para editar)';
     btn.setAttribute('aria-label', state.guides ? 'Bloquear edición' : 'Activar edición');
@@ -985,8 +1009,65 @@ export function initUI(viewer) {
 
   // ---- Checkout ----
   const dlgCheckout = $('#dlg-checkout');
+  const checkoutForm = $('#checkout-form');
+  const checkoutErrors = $('#checkout-errors');
+
+  function clearCheckoutErrors() {
+    if (checkoutErrors) {
+      checkoutErrors.hidden = true;
+      checkoutErrors.innerHTML = '';
+    }
+    $$('[data-error-for]', checkoutForm).forEach((el) => (el.textContent = ''));
+    $$('.is-invalid', checkoutForm).forEach((el) => {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+    });
+  }
+
+  function validateCheckoutForm(form) {
+    const errors = [];
+    const nameEl = form.elements.name;
+    const phoneEl = form.elements.phone;
+    const emailEl = form.elements.email;
+    const addressEl = form.elements.address;
+
+    const addErr = (el, field, msg) => {
+      errors.push({ id: el.id, field, msg });
+      el.classList.add('is-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      const hint = $(`[data-error-for="${field}"]`, form);
+      if (hint) hint.textContent = msg;
+    };
+
+    if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
+      addErr(nameEl, 'name', 'Ingresa tu nombre completo.');
+    }
+    const digits = phoneEl.value.replace(/\D/g, '');
+    if (digits.length < 7) {
+      addErr(phoneEl, 'phone', 'Ingresa un número de teléfono o WhatsApp válido.');
+    }
+    const emailVal = emailEl.value.trim();
+    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      addErr(emailEl, 'email', 'Ingresa un correo electrónico válido o déjalo vacío.');
+    }
+    if (!addressEl.value.trim() || addressEl.value.trim().length < 5) {
+      addErr(addressEl, 'address', 'Ingresa la dirección de entrega.');
+    }
+    return errors;
+  }
+
+  checkoutForm.addEventListener('input', (e) => {
+    const el = e.target;
+    if (!el.name) return;
+    el.classList.remove('is-invalid');
+    el.removeAttribute('aria-invalid');
+    const hint = $(`[data-error-for="${el.name}"]`, checkoutForm);
+    if (hint) hint.textContent = '';
+  });
+
   function openCheckout() {
-    $('#checkout-form').hidden = false;
+    clearCheckoutErrors();
+    checkoutForm.hidden = false;
     $('#checkout-done').hidden = true;
     $('#checkout-total').innerHTML = '';
     $('#checkout-total').append(h('span', { text: `Total (${cart.reduce((a, i) => a + i.qty, 0)} camisas)` }), h('span', { text: money(cartTotal()) }));
@@ -997,8 +1078,24 @@ export function initUI(viewer) {
     const lines = order.items.map((i) => `• ${i.qty}× ${describe(i.design.product)} — ${money(i.total)}`);
     return `Hola, quiero confirmar mi pedido ${order.id} en ${CONFIG.storeName}:\n${lines.join('\n')}\nTotal: ${money(order.total)}\nNombre: ${order.customer.name}\nDirección: ${order.customer.address}`;
   }
-  $('#checkout-form').addEventListener('submit', async (e) => {
+  checkoutForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    clearCheckoutErrors();
+    const errors = validateCheckoutForm(checkoutForm);
+    if (errors.length) {
+      checkoutErrors.innerHTML = '';
+      checkoutErrors.append(
+        h('strong', { text: 'Revisa los siguientes campos antes de confirmar:' }),
+        h('ul', {}, ...errors.map((err) => h('li', {}, h('a', {
+          href: `#${err.id}`,
+          text: err.msg,
+          onclick: (ev) => { ev.preventDefault(); $(`#${err.id}`)?.focus(); },
+        })))),
+      );
+      checkoutErrors.hidden = false;
+      checkoutErrors.focus();
+      return;
+    }
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const order = { id: 'PED-' + Date.now().toString(36).toUpperCase(), date: new Date().toISOString(), customer: data, items: cart, total: cartTotal() };
     const orders = await kvGet('orders', []);
