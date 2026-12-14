@@ -1,24 +1,24 @@
 :root {
-  --bg: #f5f1ea;
-  --bg-alt: #ede7dc;
-  --panel: #fcfbf8;
-  --ink: #161513;
-  --ink-soft: #3d3a35;
-  --muted: #6c665d;
-  --line: rgba(22, 21, 19, 0.12);
-  --line-strong: rgba(22, 21, 19, 0.24);
-  --sand: #cfc0a8;
-  --accent: #161513;
-  --accent-hover: #2b2926;
-  --accent-ink: #fcfbf8;
-  --accent-soft: #ede7dc;
-  --success: #15803d;
-  --danger: #c81e2b;
+  --bg: #ddd6c6;
+  --bg-alt: #d2cab8;
+  --panel: #eae4d7;
+  --ink: #2a2a26;
+  --ink-soft: #4a4a42;
+  --muted: #66655b;
+  --line: rgba(42, 42, 38, 0.14);
+  --line-strong: rgba(42, 42, 38, 0.26);
+  --sand: #c9bfa9;
+  --accent: #4f6238;
+  --accent-hover: #3f4f2c;
+  --accent-ink: #ffffff;
+  --accent-soft: #d2cab8;
+  --success: #3f6212;
+  --danger: #b91c1c;
   --danger-soft: #fde8ea;
   --radius: 12px;
-  --shadow: 0 10px 30px rgba(22, 21, 19, 0.12);
-  --font-display: 'Bebas Neue', 'Inter', system-ui, sans-serif;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 10px 30px rgba(42, 42, 38, 0.14);
+  --font-display: 'Fraunces', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
 }
 * { box-sizing: border-box; }
@@ -46,7 +46,7 @@ h2, h3 { margin: 0; }
 .topbar {
   height: 74px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 24px; padding-top: env(safe-area-inset-top);
-  background: rgba(245, 241, 234, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+  background: rgba(221, 214, 198, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
   z-index: 10;
 }
 #app.maximized .topbar,
@@ -56,7 +56,7 @@ body.embedded .studio-mobile-nav { display: none; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
 .brand-logo-mark { width: 38px; height: auto; object-fit: contain; display: block; }
 .brand-lockup { display: flex; flex-direction: column; line-height: 1.05; }
-.brand-name { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink); }
+.brand-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
 .brand-tagline { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); margin-top: 3px; }
 .topbar-links { display: flex; align-items: center; gap: 26px; color: var(--ink-soft); font-size: 14px; font-weight: 600; }
 .topbar-links a { text-decoration: none; color: inherit; transition: color .15s; }

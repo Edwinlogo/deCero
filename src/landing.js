@@ -193,19 +193,18 @@ const SPACE_ICONS = {
 
 const spacesGrid = $('#spaces-grid');
 CONFIG.printSpaces.forEach((sp) => {
-  const card = document.createElement('article');
-  card.className = 'space-card' + (sp.id === 'grande' ? ' highlight' : '');
+  const row = document.createElement('div');
+  row.className = 'print-row';
+  const sizeText = sp.unlimited ? 'Sin límite de tamaño' : sp.desc;
   const priceText = sp.unlimited ? `${money(sp.pricePerCm2)} / cm²` : money(sp.price);
-  card.innerHTML = `
-    <div class="space-top">
-      <span class="space-size">${sp.unlimited ? 'A medida' : sp.desc}</span>
-      <span class="space-icon" aria-hidden="true">${SPACE_ICONS[sp.id] || ''}</span>
+  row.innerHTML = `
+    <div class="print-row-info">
+      <strong>${sp.label} (${sizeText})</strong>
+      <span>${SPACE_NOTES[sp.id] || ''}</span>
     </div>
-    <h3>${sp.label}</h3>
-    <div class="space-price">${priceText}</div>
-    <p class="space-note">${SPACE_NOTES[sp.id] || ''}</p>
+    <span class="print-row-price">${priceText}</span>
   `;
-  spacesGrid.append(card);
+  spacesGrid.append(row);
 });
 
 // 4. Año actual en el footer
