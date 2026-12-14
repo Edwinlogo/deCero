@@ -19,19 +19,6 @@ const ALL_GARMENTS = CONFIG.productLines.flatMap((line) =>
   line.references.map((ref) => ({ ...ref, lineId: line.id, lineLabel: line.label })),
 );
 
-// 1. Vitrina interactiva del Hero con fotos reales de las prendas
-const heroImg = $('#hero-garment-img');
-const heroBadge = $('#hero-line-badge');
-const heroTitle = $('#hero-garment-title');
-const heroTagline = $('#hero-garment-tagline');
-const heroPrice = $('#hero-garment-price');
-const heroSpecs = $('#hero-garment-specs');
-const heroThumbs = $('#hero-thumbs');
-const heroTry3d = $('#hero-try-3d');
-
-// Empezamos destacando Qatar (08) o la primera referencia
-let heroIndex = Math.max(0, ALL_GARMENTS.findIndex((g) => g.id === 'qatar-oversize'));
-
 function buildStudioUrl({ line = '', ref = '', audience = '', color = '', collarColor = '' } = {}, embed = false) {
   const qs = new URLSearchParams();
   if (embed) qs.set('embed', '1');
@@ -43,56 +30,6 @@ function buildStudioUrl({ line = '', ref = '', audience = '', color = '', collar
   const query = qs.toString();
   return query ? `/personalizador.html?${query}` : '/personalizador.html';
 }
-
-function renderHeroGarment(idx) {
-  heroIndex = (idx + ALL_GARMENTS.length) % ALL_GARMENTS.length;
-  const g = ALL_GARMENTS[heroIndex];
-
-  heroBadge.className = `line-badge ${g.lineId}`;
-  heroBadge.textContent = `${g.lineLabel} · ${g.catalogNum}`;
-  heroImg.src = g.image;
-  heroImg.alt = `${g.label} — ${g.lineLabel} DE CERO`;
-  heroTitle.textContent = g.label;
-  heroTagline.textContent = g.tagline || '';
-  heroPrice.textContent = money(g.price);
-
-  if (heroTry3d) {
-    const aud = g.defaultAudience || g.audiences[0] || 'Hombre';
-    const color = g.defaultColor || '';
-    const collarColor = g.defaultCollarColor || '';
-    heroTry3d.dataset.line = g.lineId;
-    heroTry3d.dataset.ref = g.id;
-    heroTry3d.dataset.audience = aud;
-    heroTry3d.dataset.color = color;
-    heroTry3d.dataset.collarColor = collarColor;
-    heroTry3d.href = buildStudioUrl({ line: g.lineId, ref: g.id, audience: aud, color, collarColor });
-  }
-
-  heroSpecs.innerHTML = `
-    <span class="spec-chip">${g.gsm}</span>
-    <span class="spec-chip">${g.composition}</span>
-    <span class="spec-chip">${g.sizesLabel}</span>
-  `;
-
-  $$('.thumb-btn', heroThumbs).forEach((btn, i) => {
-    btn.classList.toggle('active', i === heroIndex);
-  });
-}
-
-ALL_GARMENTS.forEach((g, idx) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'thumb-btn';
-  btn.title = `${g.catalogNum} · ${g.label}`;
-  btn.setAttribute('aria-label', `Ver ${g.label}`);
-  btn.innerHTML = `<img src="${g.image}" alt="${g.label}" loading="lazy" />`;
-  btn.addEventListener('click', () => renderHeroGarment(idx));
-  heroThumbs.append(btn);
-});
-
-$('#hero-prev')?.addEventListener('click', () => renderHeroGarment(heroIndex - 1));
-$('#hero-next')?.addEventListener('click', () => renderHeroGarment(heroIndex + 1));
-renderHeroGarment(heroIndex);
 
 // Helper para renderizar los puntos de color del inventario de cada prenda
 function renderColorSwatches(ref) {
@@ -176,7 +113,7 @@ function renderCatalog() {
             <small>Prenda sin estampado</small>
           </div>
           <a
-            class="prod-link"
+            class="btn outline sm"
             href="${buildStudioUrl({ line: ref.lineId, ref: ref.id, audience: defaultAud, color: defaultColor, collarColor: defaultCollar })}"
             data-open-studio
             data-line="${ref.lineId}"
@@ -185,13 +122,13 @@ function renderCatalog() {
             data-color="${defaultColor}"
             data-collar-color="${defaultCollar}"
           >
-            <span>Personalizar</span>
+            <span>Diseñar en 3D</span>
             ${ARROW_SVG}
           </a>
         </div>
       </div>
     `;
-    const link = $('.prod-link', card);
+    const link = $('[data-open-studio]', card);
     const selectedColorEl = $('[data-selected-color]', card);
     $$('.color-dot[data-color-hex]', card).forEach((dot) => {
       dot.addEventListener('click', () => {
@@ -241,10 +178,10 @@ renderCatalog();
 
 // 3. Tarifas de áreas de impresión desde CONFIG con iconos minimalistas
 const SPACE_NOTES = {
-  pequeno: 'Ideal para escudos, logos en pecho izquierdo o detalles en mangas.',
-  mediano: 'Perfecto para gráficos centrales equilibrados en frente o espalda.',
-  grande: 'Se adapta automáticamente en orientación horizontal o vertical según tu imagen.',
-  especial: 'Sin límite de tamaño. Se calcula el valor exacto por cada cm² de tu diseño.',
+  pequeno: 'Escudos, logos en pecho o mangas.',
+  mediano: 'Gráficos centrales en frente o espalda.',
+  grande: 'Formato carta horizontal o vertical.',
+  especial: 'Sin límite de tamaño. Cobro por cm².',
 };
 
 const SPACE_ICONS = {
